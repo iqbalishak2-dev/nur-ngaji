@@ -218,7 +218,7 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.2.1";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -392,13 +392,16 @@ function monthPlan(st, m){
   for(let i = 1; i <= n; i++){ const d = `${m}-${String(i).padStart(2,"0")}`, xs = studentSessions(st, d); if(!xs.length) continue; days[i] = xs;
     xs.forEach(x => { if(x.cancelled) off.set(x.cancelled, [...(off.get(x.cancelled)||[]), i]); else if(x.type === "ganti") extra.push({i, d, x});
       else { const k = `${dayName(d)}, ${tRange(x.start, x.end)}`; reg.set(k, [...(reg.get(k)||[]), i]); } }); }
+  /* cuti umum: hol = semua, holOn = masih ada kelas, holList = tidak ulang yang sudah disebut sebagai sebab batal */
+  const hol = {}; for(let i = 1; i <= n; i++){ const c = cutiNama(`${m}-${String(i).padStart(2,"0")}`); if(c) hol[i] = c; }
+  const holOn = Object.keys(hol).map(Number).filter(i => (days[i]||[]).some(x => !x.cancelled)), holList = Object.keys(hol).map(Number).filter(i => !(off.get(hol[i])||[]).includes(i)).map(i => ({i, t:hol[i] + cutiNota(`${m}-${String(i).padStart(2,"0")}`), on:holOn.includes(i)}));
   const ord = k => (HARI.indexOf(k.split(",")[0]) + 6) % 7;
-  return {days, n, lead:(new Date(y, mo-1, 1).getDay() + 6) % 7, bul:BULAN[mo-1], reg:[...reg].sort((a,b) => ord(a[0]) - ord(b[0])), off:[...off], extra, any:reg.size + off.size + extra.length > 0};
+  return {days, n, lead:(new Date(y, mo-1, 1).getDay() + 6) % 7, bul:BULAN[mo-1], reg:[...reg].sort((a,b) => ord(a[0]) - ord(b[0])), off:[...off], extra, hol, holOn, holList, any:reg.size + off.size + extra.length > 0};
 }
 function defMonth(st){ const m = ym(), p = monthPlan(st, m), t = Number(today().slice(8)); return t <= p.n - 7 && Object.keys(p.days).some(i => Number(i) >= t && p.days[i].some(x => !x.cancelled)) ? m : addMonth(m, 1); }
 function jadualText(st, m){
   const p = monthPlan(st, m);
-  return `Assalamualaikum. Jadual mengaji ${sName(st)} bagi ${monthLabel(m)}:\n\n${p.reg.map(([k,ds]) => `📅 ${k}\n     Tarikh: ${ds.join(", ")} ${p.bul}`).join("\n")}${p.extra.length ? `\n\n🔁 Kelas ganti:\n${p.extra.map(e => `• ${dayName(e.d)}, ${e.i} ${p.bul}, ${tRange(e.x.start, e.x.end)}`).join("\n")}` : ""}${p.off.length ? `\n\n❌ Tiada kelas:\n${p.off.map(([r,ds]) => `• ${ds.join(", ")} ${p.bul} (${r})`).join("\n")}` : ""}\n\nTerima kasih.\n— ${S.settings.teacher}`;
+  return `Assalamualaikum. Jadual mengaji ${sName(st)} bagi ${monthLabel(m)}:\n\n${p.reg.map(([k,ds]) => `📅 ${k}\n     Tarikh: ${ds.join(", ")} ${p.bul}`).join("\n")}${p.extra.length ? `\n\n🔁 Kelas ganti:\n${p.extra.map(e => `• ${dayName(e.d)}, ${e.i} ${p.bul}, ${tRange(e.x.start, e.x.end)}`).join("\n")}` : ""}${p.off.length ? `\n\n❌ Tiada kelas:\n${p.off.map(([r,ds]) => `• ${ds.join(", ")} ${p.bul} (${r})`).join("\n")}` : ""}${p.holList.length ? `\n\n🗓️ Cuti umum:\n${p.holList.map(h => `• ${h.i} ${p.bul}: ${h.t}${h.on ? ", kelas tetap ada" : ""}`).join("\n")}` : ""}\n\nTerima kasih.\n— ${S.settings.teacher}`;
 }
 function drawJadual(st, m){
   const p = monthPlan(st, m), W = 1080, M = 48, gap = 10, cw = (W - M*2 - gap*6) / 7, ch = 122, weeks = Math.ceil((p.lead + p.n) / 7);
@@ -410,6 +413,7 @@ function drawJadual(st, m){
   p.reg.forEach(([k,ds]) => add("#f5c932", k, `${ds.join(", ")} ${p.bul}`));
   p.extra.forEach(e => add("#2f6aa6", `Kelas ganti: ${dayName(e.d)}, ${e.i} ${p.bul}`, tRange(e.x.start, e.x.end)));
   p.off.forEach(([r,ds]) => add("#d0453c", "Tiada kelas", `${ds.join(", ")} ${p.bul} (${r})`));
+  p.holList.forEach((h,i) => { if(!i) add("#eda9a3", "Cuti umum", `${h.i} ${p.bul}: ${h.t}${h.on ? ", kelas tetap ada" : ""}`); else { lines.pop(); g.font = F(500, 28); wrap(`${h.i} ${p.bul}: ${h.t}${h.on ? ", kelas tetap ada" : ""}`, W - M*2 - 50).forEach(t => lines.push({t, f:F(500,28), c:"#5a615c", h:40})); lines.push({h:16}); } });
   const top = 250, gridY = top + 66, listY = gridY + weeks*(ch+gap) + 34, H = listY + lines.reduce((a,l) => a + l.h, 0) + 84;
   cv.width = W; cv.height = H; g.textBaseline = "alphabetic";
   const box = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); };
@@ -422,8 +426,10 @@ function drawJadual(st, m){
   for(let i = 1; i <= p.n; i++){
     const q = p.lead + i - 1, x = M + (q%7)*(cw+gap), y = gridY + Math.floor(q/7)*(ch+gap), xs = p.days[i] || [], on = xs.filter(a => !a.cancelled), a = on[0] || xs[0];
     const bg = !a ? "#fff" : a.cancelled ? "#fbe4e2" : a.type === "ganti" ? "#2f6aa6" : "#f5c932", ink = !a ? "#8d938f" : a.cancelled ? "#a8322a" : a.type === "ganti" ? "#fff" : "#1c2420";
-    box(x, y, cw, ch, 18, bg); g.fillStyle = ink; g.font = F(a ? 800 : 600, 36); g.fillText(i, x + cw/2, y + 50);
-    if(a){ g.font = F(700, 24); g.fillText(a.cancelled ? "Tiada" : t12(a.start), x + cw/2, y + 88); if(on.length > 1){ g.font = F(700, 20); g.fillText(`+${on.length-1} lagi`, x + cw/2, y + 112); } }
+    box(x, y, cw, ch, 18, bg); if(p.hol[i] && !a){ g.strokeStyle = "#eda9a3"; g.lineWidth = 3; g.beginPath(); g.roundRect ? g.roundRect(x+1.5, y+1.5, cw-3, ch-3, 17) : g.rect(x+1.5, y+1.5, cw-3, ch-3); g.stroke(); }
+    g.fillStyle = p.hol[i] && !(a && a.type === "ganti") ? (a ? "#9b1c14" : "#d0453c") : ink; g.font = F(a ? 800 : 600, 36); g.fillText(i, x + cw/2, y + 50);
+    if(!a && p.hol[i]){ g.font = F(700, 24); g.fillText("Cuti", x + cw/2, y + 88); }
+    if(a){ g.fillStyle = ink; g.font = F(700, 24); g.fillText(a.cancelled ? "Tiada" : t12(a.start), x + cw/2, y + 88); if(on.length > 1){ g.font = F(700, 20); g.fillText(`+${on.length-1} lagi`, x + cw/2, y + 112); } }
   }
   g.textAlign = "left"; let y = listY;
   lines.forEach(l => { if(l.t){ if(l.dot) box(M, y + 11, 26, 26, 8, l.dot); g.fillStyle = l.c; g.font = l.f; g.fillText(l.t, M + 44, y + 34); } y += l.h; });
@@ -540,7 +546,7 @@ V.jadual = () => {
   topbar("Kongsi Jadual", () => go("profil", {id:st.id}));
   const m = ui.p.jm || (ui.p.jm = defMonth(st)), p = monthPlan(st, m), ph = waNum(st.phone);
   return `<div class="row between" style="margin-bottom:12px"><button class="iconbtn" data-jshift="-1" aria-label="Bulan sebelum">‹</button><b style="font-size:16px">${monthLabel(m)}</b><button class="iconbtn" data-jshift="1" aria-label="Bulan seterusnya">›</button></div>
-  ${!p.any ? `<div class="card empty">Tiada kelas untuk ${esc(sName(st))} pada bulan ini.<br><br><button class="btn sm" id="jEdit">Tetapkan hari dan masa</button></div>` : `<img class="jpic" id="jpic" alt="Jadual mengaji ${esc(sName(st))} ${monthLabel(m)}">
+  ${!p.any ? `<div class="card empty">Tiada kelas untuk ${esc(sName(st))} pada bulan ini.<br><br><button class="btn sm" id="jEdit">Tetapkan hari dan masa</button></div>` : `${p.holOn.length ? `<div class="card" style="background:var(--amber-2);border-color:#ecd3a3"><b>Semak dahulu: ada kelas pada cuti umum</b><div class="mute" style="margin:4px 0 10px">${p.holOn.map(i => `${i} ${p.bul} (${esc(p.hol[i])})`).join(", ")}. Jika tiada kelas, buang tick di kalendar.</div><button class="btn ghost sm" id="jKal">Buka kalendar</button></div>` : ""}<img class="jpic" id="jpic" alt="Jadual mengaji ${esc(sName(st))} ${monthLabel(m)}">
   <button class="btn" id="jShare" style="margin-top:12px" disabled>Kongsi gambar</button>
   <a class="wa" href="https://wa.me/${ph}?text=${encodeURIComponent(jadualText(st, m))}" target="_blank" rel="noopener">${ICON.wa} ${ph ? "Hantar teks ke WhatsApp ibu bapa" : "Hantar teks WhatsApp"}</a>
   <button class="btn ghost" id="jCopy" style="margin-top:12px">Salin teks jadual</button>
@@ -550,9 +556,9 @@ async function prepJadual(st, m){
   const b = $("jShare"); if(!b) return; jFile = null;
   try { await Promise.race([Promise.all([500,600,700,800].map(w => document.fonts.load(`${w} 30px "Plus Jakarta Sans"`))), new Promise(r => setTimeout(r, 2500))]); } catch(e){}
   if($("jShare") !== b) return;
-  const cv = drawJadual(st, m); $("jpic").src = cv.toDataURL("image/png");
-  cv.toBlob(bl => { if($("jShare") !== b || !bl) return; jFile = new File([bl], `jadual-${sName(st).toLowerCase().replace(/[^a-z0-9]+/g,"-")}-${m}.png`, {type:"image/png"}); b.disabled = false;
-    if(!(navigator.canShare && navigator.canShare({files:[jFile]}))) b.textContent = "Muat turun gambar"; }, "image/png");
+  const cv = drawJadual(st, m); const url = cv.toDataURL("image/png"); $("jpic").src = url;
+  jFile = new File([Uint8Array.from(atob(url.split(",")[1]), c => c.charCodeAt(0))], `jadual-${sName(st).toLowerCase().replace(/[^a-z0-9]+/g,"-")}-${m}.png`, {type:"image/png"}); b.disabled = false;
+    if(!(navigator.canShare && navigator.canShare({files:[jFile]}))) b.textContent = "Muat turun gambar";
 }
 async function shareJadual(){
   if(!jFile) return;
@@ -1051,6 +1057,7 @@ function bind(){
   if($("kongsiJ")) $("kongsiJ").onclick = () => go("jadual", {id:ui.p.id});
   if(ui.screen === "jadual" && student(ui.p.id)){ const st = student(ui.p.id), m = ui.p.jm;
     on("[data-jshift]", el => { ui.p.jm = addMonth(m, Number(el.dataset.jshift)); saveUI(); render(); });
+    if($("jKal")) $("jKal").onclick = () => { const k = slotsNow(st).length || !klass(st.classId) ? "m:" + st.id : st.classId, [tS, tE] = tickTime(k); go("kelas", {cm:m, tick:S.classes.length ? k : null, tS, tE}); };
     if($("jEdit")) $("jEdit").onclick = () => go("editmurid", {id:st.id});
     if($("jCopy")) $("jCopy").onclick = () => copyText(jadualText(st, m), "Jadual disalin");
     if($("jShare")){ $("jShare").onclick = shareJadual; prepJadual(st, m); } }
