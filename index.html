@@ -197,13 +197,14 @@ table.t td{padding:8px 4px;border-bottom:1px solid var(--line)}
 .cal .c.hol{color:var(--red)}.cal .c.hol.sel{color:#ffb9b3}
 .btn:disabled{opacity:.5}
 .lb.st-hol,.st-hol{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1px #eda9a3}
-.hols{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}.hols div{display:flex;gap:10px;padding:3px 0}.hols b{width:52px;flex:none;color:var(--red)}
+.hols{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}.hols div{display:flex;gap:10px;padding:3px 0;align-items:baseline}.hols b{width:52px;flex:none;color:var(--red)}
 .cal .c.tk{background:var(--yellow);color:var(--ink)}.cal .c.tk.hol{color:#9b1c14}.cal .c.tkc{background:var(--yellow-2);color:var(--yellow-ink)}.cal .c.tkx{background:var(--red-2);color:var(--red)}
 .cal .tm{font-size:10px;font-weight:600;line-height:1.2}.cal .tkm{display:grid;place-items:center;width:16px;height:16px;border:1.5px solid #c9ccc8;border-radius:5px;background:#fff;font-size:12px;font-weight:600;line-height:1;color:transparent}.cal .c.tk .tkm{border-color:var(--ink);background:var(--ink);color:#fff}
 .cal .c{position:relative}.cal .nt{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#7b53c1}.st-note{background:#7b53c1}
 .lb.st-off{background:var(--red-2);color:var(--red)}
 .catat{background:#efe7fb;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hols span{min-width:0;overflow-wrap:anywhere}.hols .nb b{color:#7b53c1}
+.nampak{display:inline-flex;align-items:center;min-height:32px;margin:2px 0 2px 8px;padding:4px 12px;border:1.5px solid #9a9f9b;border-radius:99px;background:#fff;color:var(--ink);font-size:12px;font-weight:500;vertical-align:middle}.nampak.on{background:var(--green-2);border-color:#1a7741;color:#14532d}
 .semak{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:4px 0 14px;font-size:14px;text-align:left}.semak i{display:grid;place-items:center;width:22px;height:22px;flex:none;border:1.5px solid #b9bdb9;border-radius:6px;font-style:normal;font-size:14px;font-weight:600;color:transparent}.semak[aria-checked=true] i{background:var(--dark);border-color:var(--dark);color:#fff}
 .calleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
 .calleg span{display:flex;align-items:center;gap:4px}
@@ -229,6 +230,11 @@ button:active:not(:disabled){transform:scale(.97)}
 .li[data-profil]:active,.li[data-pay]:active,.li[data-rekod]:active{background:var(--yellow-2);transition-duration:.05s}
 .pop{animation:pop .18s cubic-bezier(.22,1,.36,1)}@keyframes pop{from{transform:scale(.86)}}
 #app.masuk{animation:pudar .2s ease-out}@keyframes pudar{from{opacity:0}}
+/* tukar skrin ikut arah: anak #app yang bergerak, bukan #app, supaya butang + (fixed) tidak beranjak */
+.wrap{overflow-x:clip}
+#app.kanan>:not(.fab){animation:dariKanan .28s cubic-bezier(.22,1,.36,1)}#app.kiri>:not(.fab){animation:dariKiri .28s cubic-bezier(.22,1,.36,1)}
+#app.kanan,#app.kiri{animation:pudarSikit .22s ease-out}@keyframes pudarSikit{from{opacity:.4}}
+@keyframes dariKanan{from{transform:translateX(44px)}}@keyframes dariKiri{from{transform:translateX(-44px)}}
 .sheet{animation:pudar .18s ease-out}.sheet .box{animation:naik .32s cubic-bezier(.22,1,.36,1)}@keyframes naik{from{transform:translateY(24px)}}
 .upd .in{animation:naik .32s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -262,7 +268,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.8.3";
+const APP_VERSION = "1.9.1";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -327,7 +333,13 @@ migrate(); ensureFee();
 const ui = (() => { try { return JSON.parse(localStorage.getItem("nur_ui") || "{}"); } catch(e){ return {}; } })();
 delete ui.calM; ui.screen = ui.screen || "utama"; ui.p = ui.p || {};
 function saveUI(){ try { localStorage.setItem("nur_ui", JSON.stringify(ui)); } catch(e){} }
-function go(screen, p = {}){ ui.screen = screen; ui.p = p; if(screen !== "rekod") draft = null; saveUI(); render(); window.scrollTo(0,0); const a = $("app"); a.classList.remove("masuk"); void a.offsetWidth; a.classList.add("masuk"); }
+const ARAS = {profil:1, hadir:1, yuran:1, editkelas:1, rekod:2, jadual:2, editmurid:2};
+/* 1 = masuk dari kanan (ke dalam / menu di kanan), -1 = dari kiri (kembali / menu di kiri) */
+function arah(dari, ke){
+  if(dari === ke) return 0; const a = ARAS[dari] || 0, b = ARAS[ke] || 0, n = x => NAV.findIndex(i => i[0] === NAV_OF[x]);
+  return b > a ? 1 : b < a && b > 0 ? -1 : Math.sign(n(ke) - n(dari)) || (b < a ? -1 : 0);
+}
+function go(screen, p = {}){ const dir = arah(ui.screen, screen); ui.screen = screen; ui.p = p; if(screen !== "rekod") draft = null; saveUI(); render(); window.scrollTo(0,0); const a = $("app"); void a.offsetWidth; a.classList.add("masuk"); if(dir) a.classList.add(dir > 0 ? "kanan" : "kiri"); }
 function pop(sel){ const el = $("app").querySelector(sel); if(el) el.classList.add("pop"); }
 
 /* ---------- domain ---------- */
@@ -800,13 +812,15 @@ function holList(m, st){
   const mine = Object.keys(S.calendar).filter(d => d.startsWith(m) && (S.calendar[d].off || (st ? mReason(d, st.id) || mNote(d, st.id) : S.calendar[d].note))), ds = [...new Set(Object.keys(CUTI).filter(d => d.startsWith(m)).concat(mine))].sort();
   const far = Number(m.slice(0,4)) > CUTI_TAHUN ? `<div class="mute">Cuti umum ${m.slice(0,4)} belum dimasukkan dalam app.</div>` : "";
   const row = (d, t, k = "") => `<div class="${k}"><b>${Number(d.slice(8))} ${BULAN[Number(m.slice(5))-1]}</b><span>${t}</span></div>`;
-  const rows = ds.map(d => { const c = calDay(d); return (cutiNama(d) ? row(d, `${esc(cutiNama(d))}<span class="mute">${cutiNota(d)}</span>`) : "") + (c.off ? row(d, `Tiada kelas: ${esc(c.off)}`) : "") + (st ? (mReason(d, st.id) ? row(d, `Tiada kelas: ${esc(mReason(d, st.id))}`) : "") + (mNote(d, st.id) ? row(d, esc(mNote(d, st.id)) + siapaNampak(mShow(d, st.id)), "nb") : "") : c.note ? row(d, esc(c.note) + siapaNampak(c.noteShow), "nb") : ""); }).join("");
-  return rows || far ? `<div class="hols">${rows}${far}</div>` : "";
+  const rows = ds.map(d => { const c = calDay(d); return (cutiNama(d) ? row(d, `${esc(cutiNama(d))}<span class="mute">${cutiNota(d)}</span>`) : "") + (c.off ? row(d, `Tiada kelas: ${esc(c.off)}`) : "") + (st ? (mReason(d, st.id) ? row(d, `Tiada kelas: ${esc(mReason(d, st.id))}`) : "") + (mNote(d, st.id) ? row(d, esc(mNote(d, st.id)) + siapaNampak(mShow(d, st.id), d, st.id), "nb") : "") : c.note ? row(d, esc(c.note) + siapaNampak(c.noteShow, d), "nb") : ""); }).join("");
+  const tutup = st ? ds.filter(d => mNote(d, st.id) && !mShow(d, st.id)) : [];
+  return rows || far ? `<div class="hols">${rows}${far}</div>${tutup.length > 1 ? `<button class="btn ghost sm" data-showall="${tutup.join(",")}" style="width:100%;margin-top:12px">Tunjuk semua ${tutup.length} catatan kepada ibu bapa</button>` : ""}` : "";
 }
 /* tarikh yang sedang dipaparkan di bawah kalendar */
 const mReason = (d, id) => { const v = (calDay(d).cancel||{})["m:" + id]; return v && v !== "-" ? v : ""; };
 const mShow = (d, id) => !!(calDay(d).mshow||{})[id];
-const siapaNampak = v => `<span class="mute" style="font-size:12px"> · ${v ? "ibu bapa nampak" : "cikgu sahaja"}</span>`;
+const siapaNampak = (v, d, id = "") => `<button class="nampak ${v ? "on" : ""}" data-show="${d}|${id}" aria-pressed="${!!v}" title="Tekan untuk tukar">${v ? "Ibu bapa nampak" : "Cikgu sahaja"}</button>`;
+function setShow(d, id, v){ const c = calDayW(d); if(id){ c.mshow = c.mshow || {}; if(v) c.mshow[id] = true; else delete c.mshow[id]; if(!Object.keys(c.mshow).length) delete c.mshow; } else if(v) c.noteShow = true; else delete c.noteShow; }
 const mNote = (d, id) => (calDay(d).mnote||{})[id] || "";
 /* maklumat murid pada satu tarikh, untuk paparan di kalendar kelas */
 function studentInfo(d){ return S.students.map(st => ({st, why:mReason(d, st.id), note:mNote(d, st.id)})).filter(x => x.why || x.note); }
@@ -842,7 +856,7 @@ function calendarView(){
   </div>
   <button class="btn" id="tkOpen" style="margin-bottom:12px">✓ Tick tarikh kelas</button>
   <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><div class="tile"><div class="v">${nPlan}</div><div class="l">Kelas bulan ini</div></div><div class="tile"><div class="v" style="color:var(--green)">${nHeld}</div><div class="l">Sudah diadakan</div></div><div class="tile"><div class="v" style="color:var(--red)">${nCancel}</div><div class="l">Dibatalkan</div></div></div>
-  <div class="card"><div class="row between"><b>${dayName(sel)}, ${fmt(sel)}</b><button class="btn ghost sm" id="dayInfo">${calDay(sel).off || calDay(sel).note ? "Edit maklumat" : "+ Maklumat"}</button></div>${cutiNama(sel) ? `<div style="color:var(--red);font-weight:500;margin-top:4px">Cuti umum: ${esc(cutiNama(sel))}${cutiNota(sel)}</div>` : ""}${calDay(sel).off ? `<div class="sess cancel"><b>Tiada kelas pada hari ini</b><div class="mute">Sebab: ${esc(calDay(sel).off)}</div></div>` : ""}${calDay(sel).note ? `<div class="catat">${esc(calDay(sel).note)}${siapaNampak(calDay(sel).noteShow)}</div>` : ""}${studentInfo(sel).map(x => `<div class="catat"><b>${esc(sName(x.st))}</b>${x.why ? `: tiada kelas, ${esc(x.why)}` : ""}${x.note ? `${x.why ? ". " : ": "}${esc(x.note)}${siapaNampak(mShow(sel, x.st.id))}` : ""}</div>`).join("")}
+  <div class="card"><div class="row between"><b>${dayName(sel)}, ${fmt(sel)}</b><button class="btn ghost sm" id="dayInfo">${calDay(sel).off || calDay(sel).note ? "Edit maklumat" : "+ Maklumat"}</button></div>${cutiNama(sel) ? `<div style="color:var(--red);font-weight:500;margin-top:4px">Cuti umum: ${esc(cutiNama(sel))}${cutiNota(sel)}</div>` : ""}${calDay(sel).off ? `<div class="sess cancel"><b>Tiada kelas pada hari ini</b><div class="mute">Sebab: ${esc(calDay(sel).off)}</div></div>` : ""}${calDay(sel).note ? `<div class="catat">${esc(calDay(sel).note)}${siapaNampak(calDay(sel).noteShow, sel)}</div>` : ""}${studentInfo(sel).map(x => `<div class="catat"><b>${esc(sName(x.st))}</b>${x.why ? `: tiada kelas, ${esc(x.why)}` : ""}${x.note ? `${x.why ? ". " : ": "}${esc(x.note)}${siapaNampak(mShow(sel, x.st.id), sel, x.st.id)}` : ""}</div>`).join("")}
     ${ss.length ? ss.map((x, i) => { const st = sessStatus(x, sel);
       return `<div class="sess ${st==="cancel"?"cancel":x.type==="ganti"?"ganti":""}"><div class="row between"><div><b>${esc(xTitle(x))}</b><div class="mute">${t12(x.start)} – ${t12(x.end)}${x.st && x.cls.name ? " · " + esc(x.cls.name) : ""}${x.type==="ganti"?" · Kelas ganti/tambahan":""}</div></div><span class="pill ${st==="held"?"paid":st==="cancel"?"due":st==="ganti"?"cls":"none"}">${ST_LABEL[st]}</span></div>
         ${x.cancelled ? `<div class="mute" style="margin-top:4px">Sebab: ${esc(x.cancelled)}</div>` : x.note ? `<div class="mute" style="margin-top:4px">${esc(x.note)}</div>` : ""}
@@ -1134,6 +1148,7 @@ V.tetapan = () => {
 /* ---------- render + bind ---------- */
 function render(){
   const v = V[ui.screen] ? ui.screen : "utama";
+  $("app").classList.remove("masuk", "kanan", "kiri"); // lukis semula biasa (tanda hadir, tick) tidak beranimasi
   $("app").innerHTML = V[v]();
   bnav(); bind(); jam12();
 }
@@ -1190,6 +1205,8 @@ function bind(){
   if($("tkS")) $("tkS").onchange = () => { const len = Math.max(15, minOf(ui.p.tE) - minOf(ui.p.tS)); if(!$("tkS").value) return; ui.p.tS = $("tkS").value; ui.p.tE = $("tkE").value = addMin(ui.p.tS, len); saveUI(); };
   if($("tkE")) $("tkE").onchange = () => { if($("tkE").value) ui.p.tE = $("tkE").value; saveUI(); };
   if($("tkDone")) $("tkDone").onclick = () => { ui.p.tick = null; saveUI(); render(); window.scrollTo(0,0); toast("Jadual disimpan"); };
+  on("[data-show]", el => { const [d, id] = el.dataset.show.split("|"), v = el.getAttribute("aria-pressed") !== "true"; setShow(d, id, v); markDirty(); render(); toast(v ? "Ibu bapa akan nampak catatan ini" : "Catatan untuk cikgu sahaja"); });
+  on("[data-showall]", el => { el.dataset.showall.split(",").forEach(d => setShow(d, ui.p.id, true)); markDirty(); render(); toast("Semua catatan akan keluar dalam jadual"); });
   on("[data-jedit]", el => { ui.p.jedit = !!el.dataset.jedit; saveUI(); render(); });
   on("[data-tick]", el => ui.screen === "profil" && ui.p.jedit ? daySheet(el.dataset.tick, student(ui.p.id)) : toggleTick(el.dataset.tick, ui.screen === "profil" ? "m:" + ui.p.id : ui.p.tick));
   on("[data-sel]", el => { ui.p.sel = el.dataset.sel; saveUI(); render(); });
