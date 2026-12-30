@@ -261,7 +261,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.8.0";
+const APP_VERSION = "1.8.1";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -324,7 +324,7 @@ migrate(); ensureFee();
 
 /* ---------- UI state (this device only) ---------- */
 const ui = (() => { try { return JSON.parse(localStorage.getItem("nur_ui") || "{}"); } catch(e){ return {}; } })();
-ui.screen = ui.screen || "utama"; ui.p = ui.p || {};
+delete ui.calM; ui.screen = ui.screen || "utama"; ui.p = ui.p || {};
 function saveUI(){ try { localStorage.setItem("nur_ui", JSON.stringify(ui)); } catch(e){} }
 function go(screen, p = {}){ ui.screen = screen; ui.p = p; if(screen !== "rekod") draft = null; saveUI(); render(); window.scrollTo(0,0); const a = $("app"); a.classList.remove("masuk"); void a.offsetWidth; a.classList.add("masuk"); }
 function pop(sel){ const el = $("app").querySelector(sel); if(el) el.classList.add("pop"); }
@@ -423,7 +423,9 @@ function sessionsOn(d){
   (cd.extra||[]).forEach(x => { const st = x.studentId ? student(x.studentId) : null; if(x.studentId && !st) return;
     const c = st ? klass(st.classId)||NOCLS : klass(x.classId); if(c) out.push({key:x.tick ? "x:" + x.id : "", cls:c, st, start:x.start, end:x.end, type:x.tick ? "tick" : "ganti", note:x.note, xid:x.id, cancelled:(st && can["m:" + st.id] !== "-" && can["m:" + st.id]) || (x.tick ? can["x:" + x.id] || cd.off || null : null)}); });
   const dup = x => x.type === "tick" && out.some(y => y.type === "biasa" && y.start === x.start && (x.st ? (y.st ? y.st.id === x.st.id : y.cls.id === x.st.classId && !y.cancelled && !slotsOn(x.st, d).length && !can["m:" + x.st.id]) : !y.st && y.cls.id === x.cls.id));
-  return out.filter(x => !dup(x)).sort((a,b) => (a.start||"").localeCompare(b.start||""));
+  const keep = x => { if(x.st || !x.cls.id) return true; const f = followers(x.cls.id, d); if(!f.length) return true;
+    const m = f.map(st => can["m:" + st.id]); if(!m.every(Boolean)) return true; const why = m.find(v => v !== "-"); if(!why) return false; x.cancelled = x.cancelled || why; x.byStudent = true; return true; };
+  return out.filter(x => !dup(x) && keep(x)).sort((a,b) => (a.start||"").localeCompare(b.start||""));
 }
 function held(x, d){ const s = S.sessions[d]; if(!s) return false; if(x.st) return !!s.att[x.st.id]; return classStudents(x.cls.id).some(st => !slotsOn(st, d).length && s.att[st.id]); }
 function sessStatus(x, d){ if(x.cancelled) return "cancel"; if(held(x, d)) return "held"; if(x.type === "ganti") return "ganti"; return d < today() ? "miss" : "plan"; }
@@ -756,7 +758,7 @@ function toggleTick(d, k){
     c.extra = c.extra.filter(e => !(e.tick && (st ? e.studentId === st.id : !e.studentId && e.classId === k)));
     if(st){ if(get().some(x => !x.cancelled)) c.cancel[k] = "-"; } else on.forEach(x => { if(!x.xid) c.cancel[x.key] = cutiNama(d) || "Cuti"; });
   } else {
-    const c = calDayW(d); delete c.cancel[k]; mine.forEach(x => { if(x.key && (x.st || !st)) delete c.cancel[x.key]; });
+    const c = calDayW(d); delete c.cancel[k]; if(!st) classStudents(k).forEach(z => delete c.cancel["m:" + z.id]); mine.forEach(x => { if(x.key && (x.st || !st)) delete c.cancel[x.key]; });
     if(!get().some(x => !x.cancelled)){
       if(!ui.p.tS || !ui.p.tE || ui.p.tE <= ui.p.tS){ cleanCal(d); toast("Masa tamat mesti selepas masa mula"); return; }
       c.extra.push({id:uid("x"), ...(st ? {studentId:st.id} : {classId:k}), start:ui.p.tS, end:ui.p.tE, note:"", tick:true});
@@ -780,7 +782,7 @@ const tickTimeRow = () => `<div class="field" style="margin-bottom:0"><label>Mas
 /* kalendar pilih hari dalam Kemajuan Murid */
 function jadualCard(st){
   if(!ui.p.tS || !ui.p.tE) [ui.p.tS, ui.p.tE] = tickTime("m:" + st.id);
-  const m = ui.p.jm || (ui.p.jm = defMonth(st)), tv = tickView(m, "m:" + st.id), txt = slotsText(st);
+  const m = ui.p.jm || (ui.p.jm = ui.calM || ym()), tv = tickView(m, "m:" + st.id), txt = slotsText(st);
   return `<div class="card"><b>Jadual mengaji</b><div class="mute" style="margin:2px 0 12px">${txt ? esc(txt) + ". " : ""}${ui.p.jedit ? `Tekan tarikh untuk tulis sebab tiada kelas atau catatan tentang ${esc(sName(st))}.` : `Tekan tarikh untuk pilih hari ${esc(sName(st))} mengaji. Tekan lagi untuk buang.`}</div>
     <div class="tabs"><button data-jedit="" class="${ui.p.jedit ? "" : "on"}">Pilih hari</button><button data-jedit="1" class="${ui.p.jedit ? "on" : ""}">Edit maklumat</button></div>
     ${ui.p.jedit ? "" : tickTimeRow()}
@@ -801,10 +803,10 @@ const mReason = (d, id) => { const v = (calDay(d).cancel||{})["m:" + id]; return
 const mNote = (d, id) => (calDay(d).mnote||{})[id] || "";
 /* maklumat murid pada satu tarikh, untuk paparan di kalendar kelas */
 function studentInfo(d){ return S.students.map(st => ({st, why:mReason(d, st.id), note:mNote(d, st.id)})).filter(x => x.why || x.note); }
-const calSel = () => { const m = ui.p.cm || ym(); return ui.p.sel && ui.p.sel.startsWith(m) ? ui.p.sel : (m === ym() ? today() : m + "-01"); };
+const calSel = () => { const m = ui.p.cm || ui.calM || ym(); return ui.p.sel && ui.p.sel.startsWith(m) ? ui.p.sel : (m === ym() ? today() : m + "-01"); };
 function calendarView(){
   if(!S.classes.length) return `<div class="card empty">Belum ada kelas. Tambah kelas di tab <b>Senarai Kelas</b> dan kalendar akan terisi mengikut jadual mingguan.</div>`;
-  const m = ui.p.cm || ym(), sel = ui.p.sel && ui.p.sel.startsWith(m) ? ui.p.sel : (m === ym() ? today() : m + "-01");
+  const m = ui.p.cm || ui.calM || ym(), sel = ui.p.sel && ui.p.sel.startsWith(m) ? ui.p.sel : (m === ym() ? today() : m + "-01");
   const [y, mo] = m.split("-").map(Number), days = new Date(y, mo, 0).getDate();
   const lead = (new Date(y, mo-1, 1).getDay() + 6) % 7; // Isnin dulu
   if(ui.p.tick && !tickKeys().includes(ui.p.tick)) ui.p.tick = null;
@@ -1157,9 +1159,9 @@ function bind(){
 
   /* profil */
   if($("kongsiJ")) $("kongsiJ").onclick = () => go("jadual", {id:ui.p.id, jm:ui.p.jm});
-  if($("jJpeg")){ document.fonts.load('800 30px "Plus Jakarta Sans"').catch(() => {}); $("jJpeg").onclick = () => { jFile = jadualFile(student(ui.p.id), ui.p.jm).file; shareJadual(); }; on("[data-jshift]", el => { ui.p.jm = addMonth(ui.p.jm, Number(el.dataset.jshift)); saveUI(); render(); }); }
+  if($("jJpeg")){ document.fonts.load('800 30px "Plus Jakarta Sans"').catch(() => {}); $("jJpeg").onclick = () => { jFile = jadualFile(student(ui.p.id), ui.p.jm).file; shareJadual(); }; on("[data-jshift]", el => { ui.calM = ui.p.jm = addMonth(ui.p.jm, Number(el.dataset.jshift)); saveUI(); render(); }); }
   if(ui.screen === "jadual" && student(ui.p.id)){ const st = student(ui.p.id), m = ui.p.jm;
-    on("[data-jshift]", el => { ui.p.jm = addMonth(m, Number(el.dataset.jshift)); saveUI(); render(); });
+    on("[data-jshift]", el => { ui.calM = ui.p.jm = addMonth(m, Number(el.dataset.jshift)); saveUI(); render(); });
     if($("jKal")) $("jKal").onclick = () => go("profil", {id:st.id, jm:m});
     if($("jEdit")) $("jEdit").onclick = () => go("profil", {id:st.id, jm:m});
     if($("jCopy")) $("jCopy").onclick = () => copyText(jadualText(st, m), "Jadual disalin");
@@ -1172,7 +1174,7 @@ function bind(){
   /* kelas */
   on("[data-editk]", el => go("editkelas", {id:el.dataset.editk}));
   on("[data-ktab]", el => { ui.p.tab = el.dataset.ktab; saveUI(); render(); });
-  on("[data-cshift]", el => { ui.p.cm = addMonth(ui.p.cm || ym(), Number(el.dataset.cshift)); ui.p.sel = null; saveUI(); render(); });
+  on("[data-cshift]", el => { ui.calM = ui.p.cm = addMonth(ui.p.cm || ui.calM || ym(), Number(el.dataset.cshift)); ui.p.sel = null; saveUI(); render(); });
   const setTick = k => { ui.p.tick = k; [ui.p.tS, ui.p.tE] = tickTime(k); };
   if($("tkOpen")) $("tkOpen").onclick = () => { setTick(S.classes[0].id); saveUI(); render(); window.scrollTo(0,0); };
   if($("tkWho")) $("tkWho").onchange = () => { setTick($("tkWho").value); saveUI(); render(); };
