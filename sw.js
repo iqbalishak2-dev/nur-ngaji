@@ -1,6 +1,6 @@
 // NUR Ngaji Manager — service worker
 // Naikkan VERSION setiap kali index.html dikemas kini supaya telefon ambil versi baru.
-const VERSION = "nur-ngaji-v1.3.0";
+const VERSION = "nur-ngaji-v1.4.0";
 const SHELL = [
   "./",
   "./index.html",
@@ -12,14 +12,18 @@ const SHELL = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, {cache:"reload"})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
   e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
+    caches.keys().then(async keys => {
+      // Sekali sahaja: versi 1.0–1.3 tiada butang kemas kini, jadi muat semula halaman lama secara automatik
+      const lama = keys.some(k => /^nur-ngaji-v1\.[0-3]\./.test(k));
+      await Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)));
+      await self.clients.claim();
+      if (lama) for (const c of await self.clients.matchAll({ type: "window" })) c.navigate(c.url).catch(() => {});
+    })
   );
 });
 
@@ -28,10 +32,12 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
+  if (url.searchParams.has("semak")) return; // semakan versi: terus ke pelayan
+
   // Halaman app: cuba rangkaian dulu (dapat versi terkini), jatuh balik ke cache bila offline
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: "no-store", credentials: "same-origin" })
         .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return res; })
         .catch(() => caches.match("./index.html"))
     );

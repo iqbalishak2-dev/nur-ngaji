@@ -150,6 +150,9 @@ textarea{resize:vertical;min-height:70px}
 .savebar.show{transform:none}
 .savebar .in{max-width:736px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--dark);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .savebar .btn{width:auto;padding:9px 16px}
+.upd{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));padding:0 12px;display:flex;justify-content:center;z-index:8;pointer-events:none}
+.upd .in{width:100%;max-width:736px;background:var(--dark);color:#fff;border-radius:16px;padding:14px;pointer-events:auto;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.upd .bt{display:flex;gap:8px;margin-top:12px}.upd .bt .btn{flex:1}.upd .later{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;flex:0 0 auto!important;width:auto}
 .toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:9px 14px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.show{opacity:1}
 .empty{text-align:center;padding:26px 10px;color:var(--mute)}
@@ -214,12 +217,13 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 <div class="savebar" id="savebar"><div class="in"><span id="savemsg">Ada perubahan belum disimpan</span><button class="btn" id="savebtn">Simpan</button></div></div>
 <nav class="bnav"><div class="in" id="bnav"></div></nav>
 <div class="toast" id="toast"></div>
+<div id="upd" role="status"></div>
 <div id="modal"></div>
 
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.3.0";
+const APP_VERSION = "1.4.0";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -1032,6 +1036,7 @@ V.tetapan = () => {
       <div class="grid2" style="margin-top:8px"><button class="btn ghost sm" id="bkOpen" style="width:100%">Pulihkan dari fail</button><button class="btn ghost sm" id="bkCopy" style="width:100%">Salin sebagai teks</button></div>
       <button class="reclink" id="bkRestore" style="margin-top:8px">Pulihkan dari teks</button>
       <input type="file" id="bkInput" accept=".json,application/json" style="display:none"></div>
+    <div class="card"><b>Kemas kini app</b><div class="mute" style="margin:4px 0 10px">Versi sekarang: ${APP_VERSION}</div><button class="btn sm" id="updChk">Semak kemas kini</button></div>
     <div class="card"><b>Pasang app</b><div class="mute" style="margin:4px 0 10px">${isStandalone() ? "✓ App sudah dipasang di peranti ini." : installEvt ? "Pasang di skrin utama supaya boleh dibuka seperti app biasa, tanpa internet." : /iphone|ipad/i.test(navigator.userAgent) ? "iPhone: buka dalam Safari → butang Kongsi → <b>Add to Home Screen</b>." : "Android/Chrome: menu ⋮ → <b>Pasang app</b> / <b>Add to Home screen</b>."}</div>${installEvt && !isStandalone() ? `<button class="btn sm" id="installBtn">Pasang NUR Ngaji</button>` : ""}</div>
     <div class="card"><b>Padam semua data</b><div class="mute" style="margin:4px 0 10px">Kosongkan app sepenuhnya. Buat sandaran dahulu.</div><button class="btn danger sm" id="wipeAll">Padam semua data</button></div>
     <div class="card"><b>Fasa 2 (akan datang)</b><div class="mgrid" style="margin-top:10px"><div>Rekod Hafazan</div><div>Rakaman Audio</div><div>Ramai Guru</div><div>Log Masuk</div><div>Sandaran Cloud</div></div></div>
@@ -1170,6 +1175,7 @@ function bind(){
     S.settings.fee.payInfo = fd.get("payInfo").trim();
     markDirty(); toast("Tetapan dikemaskini"); render(); };
   if($("bkCopy")) $("bkCopy").onclick = () => { S.settings.lastBackup = Date.now(); save(true); copyText(JSON.stringify(S), "Sandaran disalin"); };
+  if($("updChk")) $("updChk").onclick = () => { updSnooze = 0; checkUpdate(true); };
   if($("bkFile")) $("bkFile").onclick = backupFile;
   if($("bkNow")) $("bkNow").onclick = backupFile;
   if($("startKelas")) $("startKelas").onclick = () => go("editkelas");
@@ -1198,18 +1204,46 @@ async function copyText(t, okMsg){
 }
 
 /* ---------- start ---------- */
+/* ---------- kemas kini app: banding versi dalam sw.js di pelayan dengan versi yang sedang berjalan ---------- */
+let updSnooze = 0, updAt = 0, updBusy = false;
+async function latestVersion(){
+  const res = await fetch("./sw.js?semak=" + Date.now(), {cache:"no-store"}); if(!res.ok) throw 0;
+  const m = (await res.text()).match(/nur-ngaji-v([\d.]+)/); if(!m) throw 0; return m[1];
+}
+async function checkUpdate(manual){
+  if(updBusy || location.protocol === "file:" || (!manual && (Date.now() < updSnooze || Date.now() - updAt < 60000))) return;
+  updAt = Date.now();
+  try { const v = await latestVersion(); if(v !== APP_VERSION) showUpdate(v); else { $("upd").innerHTML = ""; if(manual) toast(`Sudah versi terkini (${v})`); } }
+  catch(e){ if(manual) toast("Tidak dapat semak. Pastikan ada internet"); }
+}
+function showUpdate(v){
+  $("upd").innerHTML = `<div class="upd"><div class="in"><b>Versi baru tersedia (${esc(v)})</b><div style="font-size:13.5px;opacity:.85;margin-top:2px">Data murid tidak akan hilang.</div><div class="bt"><button class="btn" id="updNow">Kemas kini sekarang</button><button class="btn later" id="updLater">Nanti</button></div></div></div>`;
+  $("updLater").onclick = () => { updSnooze = Date.now() + 4*36e5; $("upd").innerHTML = ""; };
+  $("updNow").onclick = async () => { if(updBusy) return; updBusy = true; const b = $("updNow"); b.textContent = "Mengemas kini…"; b.disabled = true; save(true);
+    if(!storageOK){ updBusy = false; showUpdate(v); return; }
+    try {
+      const res = await fetch("./index.html?semak=" + Date.now(), {cache:"no-store"}); if(!res.ok) throw 0; const html = await res.text(); if(!html.includes(`APP_VERSION = "${v}"`)) throw 0;
+      if(window.caches) for(const k of await caches.keys()) if(k.startsWith("nur-ngaji-")) await (await caches.open(k)).put("./index.html", new Response(html, {headers:{"Content-Type":"text/html; charset=utf-8"}}));
+      const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg) await Promise.race([reg.update().catch(() => {}), new Promise(r => setTimeout(r, 4000))]);
+      location.reload();
+    } catch(e){ updBusy = false; showUpdate(v); toast("Gagal kemas kini. Semak internet dan cuba lagi"); } };
+}
 let installEvt = null;
 const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if(ui.screen === "tetapan") render(); });
 window.addEventListener("appinstalled", () => { installEvt = null; toast("App dipasang ✓"); });
 window.addEventListener("pagehide", () => { if(dirty) save(true); });
-document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden" && dirty) save(true); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden"){ if(dirty) save(true); } else checkUpdate(); });
+window.addEventListener("pageshow", e => { if(e.persisted) checkUpdate(); });
+window.addEventListener("online", () => checkUpdate());
+setInterval(() => { if(document.visibilityState === "visible") checkUpdate(); }, 15*60000);
+setTimeout(checkUpdate, 1500);
 render();
 if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 if("serviceWorker" in navigator && location.protocol !== "file:"){
   navigator.serviceWorker.register("sw.js").then(reg => {
     reg.addEventListener("updatefound", () => { const nw = reg.installing; nw && nw.addEventListener("statechange", () => {
-      if(nw.state === "installed" && navigator.serviceWorker.controller){ toast("Versi baru tersedia — tutup & buka semula app"); } }); });
+      if(nw.state === "installed" && navigator.serviceWorker.controller){ updAt = 0; checkUpdate(); } }); });
   }).catch(() => {});
 }
 </script>
