@@ -188,6 +188,7 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 .cal .dots i{width:7px;height:7px;border-radius:50%;display:block}
 .st-held{background:var(--green)}.st-plan{background:var(--yellow)}.st-cancel{background:var(--red)}.st-ganti{background:var(--blue)}.st-miss{background:#b9bdb9}
 .cal .c.hol{color:var(--red)}.cal .c.hol.sel{color:#ffb9b3}
+.btn:disabled{opacity:.5}
 .lb.st-hol,.st-hol{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1px #eda9a3}
 .hols{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px}.hols div{display:flex;gap:10px;padding:3px 0}.hols b{width:52px;flex:none;color:var(--red)}
 .cal .c.tk{background:var(--yellow);color:var(--ink)}.cal .c.tk.hol{color:#9b1c14}.cal .c.tkc{background:var(--yellow-2);color:var(--yellow-ink)}.cal .c.tkx{background:var(--red-2);color:var(--red)}
@@ -218,7 +219,7 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.2.1";
+const APP_VERSION = "1.3.0";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -375,22 +376,24 @@ const keyTitle = k => { if(k.startsWith("m:")){ const st = student(k.slice(2)); 
 function sessionsOn(d){
   const wd = new Date(d + "T00:00").getDay(), cd = calDay(d), can = cd.cancel || {}, out = [];
   S.classes.forEach(c => { if((c.days||[]).includes(wd) && (followers(c.id, d).length || !classStudents(c.id).length)) out.push({key:c.id, cls:c, start:c.start, end:c.end, type:"biasa", cancelled:can[c.id] || null}); });
-  S.students.forEach(st => { if(notYet(st, d)) return; const k = "m:" + st.id; slotsOn(st, d).forEach(sl => { if(sl.day === wd) out.push({key:k, cls:klass(st.classId)||NOCLS, st, start:sl.start, end:sl.end, type:"biasa", cancelled:can[k] || null}); }); });
+  S.students.forEach(st => { if(notYet(st, d)) return; const k = "m:" + st.id; if(can[k] === "-") return; slotsOn(st, d).forEach(sl => { if(sl.day === wd) out.push({key:k, cls:klass(st.classId)||NOCLS, st, start:sl.start, end:sl.end, type:"biasa", cancelled:can[k] || null}); }); });
   (cd.extra||[]).forEach(x => { const st = x.studentId ? student(x.studentId) : null; if(x.studentId && !st) return;
     const c = st ? klass(st.classId)||NOCLS : klass(x.classId); if(c) out.push({key:x.tick ? "x:" + x.id : "", cls:c, st, start:x.start, end:x.end, type:x.tick ? "tick" : "ganti", note:x.note, xid:x.id, cancelled:x.tick ? can["x:" + x.id] || null : null}); });
-  return out.sort((a,b) => (a.start||"").localeCompare(b.start||""));
+  const dup = x => x.type === "tick" && out.some(y => y.type === "biasa" && y.start === x.start && (x.st ? (y.st ? y.st.id === x.st.id : y.cls.id === x.st.classId && !y.cancelled && !slotsOn(x.st, d).length && !can["m:" + x.st.id]) : !y.st && y.cls.id === x.cls.id));
+  return out.filter(x => !dup(x)).sort((a,b) => (a.start||"").localeCompare(b.start||""));
 }
 function held(x, d){ const s = S.sessions[d]; if(!s) return false; if(x.st) return !!s.att[x.st.id]; return classStudents(x.cls.id).some(st => !slotsOn(st, d).length && s.att[st.id]); }
 function sessStatus(x, d){ if(x.cancelled) return "cancel"; if(held(x, d)) return "held"; if(x.type === "ganti") return "ganti"; return d < today() ? "miss" : "plan"; }
 /* sesi untuk seorang murid sahaja */
-function studentSessions(st, d){ return sessionsOn(d).filter(x => x.st ? x.st.id === st.id : x.cls.id === st.classId && !slotsOn(st, d).length && !notYet(st, d)); }
+function studentSessions(st, d){ const mc = (calDay(d).cancel||{})["m:" + st.id];
+  return sessionsOn(d).filter(x => x.st ? x.st.id === st.id : mc !== "-" && x.cls.id === st.classId && !slotsOn(st, d).length && !notYet(st, d)).map(x => !x.st && mc ? {...x, cancelled:mc} : x); }
 const tRange = (a, b) => { a = t12(a); b = t12(b); if(!b) return a; return a.slice(-2) === b.slice(-2) ? `${a.slice(0,-3)} – ${b}` : `${a} – ${b}`; };
 const slotsText = st => { const own = slotsNow(st), k = klass(st.classId); return own.length ? own.map(x => `${HARI[x.day]} ${tRange(x.start, x.end)}`).join(", ") : k && (k.days||[]).length ? `${k.days.map(d => HARI[d]).join(", ")} ${tRange(k.start, k.end)}` : ""; };
 /* ringkasan sebulan: kumpulan hari+masa, cuti ikut sebab, kelas ganti */
 function monthPlan(st, m){
   const [y, mo] = m.split("-").map(Number), n = new Date(y, mo, 0).getDate(), days = {}, reg = new Map(), off = new Map(), extra = [];
   for(let i = 1; i <= n; i++){ const d = `${m}-${String(i).padStart(2,"0")}`, xs = studentSessions(st, d); if(!xs.length) continue; days[i] = xs;
-    xs.forEach(x => { if(x.cancelled) off.set(x.cancelled, [...(off.get(x.cancelled)||[]), i]); else if(x.type === "ganti") extra.push({i, d, x});
+    xs.forEach(x => { if(x.cancelled){ if(xs.some(y => !y.cancelled)) return; off.set(x.cancelled, [...(off.get(x.cancelled)||[]), i]); } else if(x.type === "ganti") extra.push({i, d, x});
       else { const k = `${dayName(d)}, ${tRange(x.start, x.end)}`; reg.set(k, [...(reg.get(k)||[]), i]); } }); }
   /* cuti umum: hol = semua, holOn = masih ada kelas, holList = tidak ulang yang sudah disebut sebagai sebab batal */
   const hol = {}; for(let i = 1; i <= n; i++){ const c = cutiNama(`${m}-${String(i).padStart(2,"0")}`); if(c) hol[i] = c; }
@@ -543,22 +546,23 @@ function drawSlots(){
 }
 V.jadual = () => {
   const st = student(ui.p.id); if(!st){ ui.screen = "murid"; ui.p = {}; return V.murid(); }
-  topbar("Kongsi Jadual", () => go("profil", {id:st.id}));
+  topbar("Kongsi Jadual", () => go("profil", {id:st.id, jm:ui.p.jm}));
   const m = ui.p.jm || (ui.p.jm = defMonth(st)), p = monthPlan(st, m), ph = waNum(st.phone);
   return `<div class="row between" style="margin-bottom:12px"><button class="iconbtn" data-jshift="-1" aria-label="Bulan sebelum">‹</button><b style="font-size:16px">${monthLabel(m)}</b><button class="iconbtn" data-jshift="1" aria-label="Bulan seterusnya">›</button></div>
-  ${!p.any ? `<div class="card empty">Tiada kelas untuk ${esc(sName(st))} pada bulan ini.<br><br><button class="btn sm" id="jEdit">Tetapkan hari dan masa</button></div>` : `${p.holOn.length ? `<div class="card" style="background:var(--amber-2);border-color:#ecd3a3"><b>Semak dahulu: ada kelas pada cuti umum</b><div class="mute" style="margin:4px 0 10px">${p.holOn.map(i => `${i} ${p.bul} (${esc(p.hol[i])})`).join(", ")}. Jika tiada kelas, buang tick di kalendar.</div><button class="btn ghost sm" id="jKal">Buka kalendar</button></div>` : ""}<img class="jpic" id="jpic" alt="Jadual mengaji ${esc(sName(st))} ${monthLabel(m)}">
-  <button class="btn" id="jShare" style="margin-top:12px" disabled>Kongsi gambar</button>
+  ${!p.any ? `<div class="card empty">Tiada kelas untuk ${esc(sName(st))} pada bulan ini.<br><br><button class="btn sm" id="jEdit">Pilih hari mengaji</button></div>` : `${p.holOn.length ? `<div class="card" style="background:var(--amber-2);border-color:#ecd3a3"><b>Semak dahulu: ada kelas pada cuti umum</b><div class="mute" style="margin:4px 0 10px">${p.holOn.map(i => `${i} ${p.bul} (${esc(p.hol[i])})`).join(", ")}. Jika tiada kelas, buang tarikh itu dahulu.</div><button class="btn ghost sm" id="jKal">Buka kalendar</button></div>` : ""}<img class="jpic" id="jpic" alt="Jadual mengaji ${esc(sName(st))} ${monthLabel(m)}">
+  <button class="btn" id="jShare" style="margin-top:12px" disabled>Kongsi gambar JPEG</button>
   <a class="wa" href="https://wa.me/${ph}?text=${encodeURIComponent(jadualText(st, m))}" target="_blank" rel="noopener">${ICON.wa} ${ph ? "Hantar teks ke WhatsApp ibu bapa" : "Hantar teks WhatsApp"}</a>
   <button class="btn ghost" id="jCopy" style="margin-top:12px">Salin teks jadual</button>
   <p class="mute" style="text-align:center">Jadual yang sudah dihantar tidak berubah sendiri. Hantar semula jika ada kelas batal atau ganti.</p>`}`;
 };
+function jadualFile(st, m){ const url = drawJadual(st, m).toDataURL("image/jpeg", .92);
+  return {url, file:new File([Uint8Array.from(atob(url.split(",")[1]), c => c.charCodeAt(0))], `jadual-${sName(st).toLowerCase().replace(/[^a-z0-9]+/g,"-")}-${m}.jpg`, {type:"image/jpeg"})}; }
 async function prepJadual(st, m){
   const b = $("jShare"); if(!b) return; jFile = null;
   try { await Promise.race([Promise.all([500,600,700,800].map(w => document.fonts.load(`${w} 30px "Plus Jakarta Sans"`))), new Promise(r => setTimeout(r, 2500))]); } catch(e){}
   if($("jShare") !== b) return;
-  const cv = drawJadual(st, m); const url = cv.toDataURL("image/png"); $("jpic").src = url;
-  jFile = new File([Uint8Array.from(atob(url.split(",")[1]), c => c.charCodeAt(0))], `jadual-${sName(st).toLowerCase().replace(/[^a-z0-9]+/g,"-")}-${m}.png`, {type:"image/png"}); b.disabled = false;
-    if(!(navigator.canShare && navigator.canShare({files:[jFile]}))) b.textContent = "Muat turun gambar";
+  const f = jadualFile(st, m); $("jpic").src = f.url; jFile = f.file; b.disabled = false;
+    if(!(navigator.canShare && navigator.canShare({files:[jFile]}))) b.textContent = "Muat turun gambar JPEG";
 }
 async function shareJadual(){
   if(!jFile) return;
@@ -601,7 +605,7 @@ V.profil = () => {
     const all = recs(st.id), total = pagesOf(c.level, c.book), p = pct(c);
     const steps = [1,2,3,4,5,6].map(b => ({label:`Iqra' ${b}`, level:"iqra", book:b})).concat([{label:"Al-Quran", level:"quran", book:1}]);
     const curIdx = c.level === "quran" ? 6 : c.book - 1;
-    body = `<div class="card"><b>Kedudukan Semasa</b>
+    body = jadualCard(st) + `<div class="card"><b>Kedudukan Semasa</b>
       <div class="poscard" style="margin-top:10px"><div class="row" style="gap:8px;font-weight:800;font-size:17px"><span style="color:var(--green);display:grid">${ICON.book.replace('<svg','<svg width="22" height="22"')}</span>${c.level==="iqra"?`Iqra' ${c.book}`:"Al-Quran"}</div>
       <div class="mute" style="margin:2px 0 8px">Muka surat ${c.page} / ${total}${c.fresh?" (tahap mula)":""}</div>
       <div class="row"><div class="progress"><i style="width:${p}%"></i></div><b>${p}%</b></div></div></div>
@@ -622,8 +626,7 @@ V.profil = () => {
     const all = recs(st.id).reverse();
     body = `<div class="card">${all.length ? all.map(r => `<div class="tl"><div class="d">${fmt(r.date)}</div><div style="flex:1"><div>${posText(r)} <span class="pill ${r.status||"none"}">${STATUS[r.status]||"-"}</span></div>${r.note?`<div class="mute">${esc(r.note)}</div>`:""}</div></div>`).join("") : `<div class="empty">Belum ada rekod bacaan.</div>`}</div>`;
   } else body = parentReport(st);
-  return `<div class="card row"><div class="av ${st.gender}" style="width:50px;height:50px">${initials(st.name)}</div><div class="grow"><div style="font-weight:800;font-size:17px">${esc(st.name)}</div><div class="row" style="gap:6px;margin-top:3px">${lvlPill(c)}${k?`<span class="pill cls">${esc(k.name)}</span>`:""}</div></div><button class="btn ghost sm" id="edit">Edit</button></div>
-  <div class="card row"><div class="grow" style="flex:1"><b>Jadual mengaji</b><div class="mute">${esc(slotsText(st)) || "Belum ditetapkan"}</div></div><button class="btn sm" id="kongsiJ">Kongsi Jadual</button></div>
+  return `<div class="card row"><div class="av ${st.gender}" style="width:50px;height:50px">${initials(st.name)}</div><div class="grow" style="flex:1"><div style="font-weight:800;font-size:17px">${esc(st.name)}</div><div class="row" style="gap:6px;margin-top:3px">${lvlPill(c)}${k?`<span class="pill cls">${esc(k.name)}</span>`:""}</div></div><button class="btn ghost sm" id="edit">Edit</button></div>
   <div class="tabs">${[["kemajuan","Kemajuan"],["graf","Graf"],["sejarah","Sejarah"],["laporan","Laporan"]].map(([k2,l]) => `<button data-tab="${k2}" class="${tab===k2?"on":""}">${l}</button>`).join("")}</div>${body}`;
 };
 
@@ -695,29 +698,46 @@ V.kelas = () => {
 const tickKeys = () => S.classes.map(c => c.id).concat(S.students.map(st => "m:" + st.id));
 const tickMine = (x, k) => k.startsWith("m:") ? !!x.st && x.st.id === k.slice(2) : !x.st && x.cls.id === k;
 function tickTime(k){ const st = k.startsWith("m:") ? student(k.slice(2)) : null, own = st ? slotsNow(st)[0] : null, c = own || (st ? klass(st.classId) : klass(k)) || {}; return [c.start || "20:00", c.end || "21:00"]; }
-function toggleTick(d){
-  const k = ui.p.tick, st = k.startsWith("m:") ? student(k.slice(2)) : null, all = sessionsOn(d), mine = all.filter(x => tickMine(x, k)), on = mine.filter(x => !x.cancelled);
-  if(!mine.length && st && studentSessions(st, d).some(x => !x.cancelled)){ toast("Sudah ada kelas kumpulan pada hari ini"); return; }
+function toggleTick(d, k){
+  const st = k.startsWith("m:") ? student(k.slice(2)) : null, get = () => st ? studentSessions(st, d) : sessionsOn(d).filter(x => tickMine(x, k));
+  const mine = get(), on = mine.filter(x => !x.cancelled);
   if(on.length){
-    if(on.some(x => held(x, d))){ toast("Kehadiran sudah direkod, tick tidak boleh dibuang"); return; }
-    const c = calDayW(d); on.forEach(x => { if(x.xid) c.extra = c.extra.filter(e => e.id !== x.xid); else c.cancel[x.key] = cutiNama(d) || "Cuti"; }); cleanCal(d);
-  } else if(mine.length){ const c = calDayW(d); mine.forEach(x => delete c.cancel[x.key]); cleanCal(d); }
-  else {
-    if(!ui.p.tS || !ui.p.tE || ui.p.tE <= ui.p.tS){ toast("Masa tamat mesti selepas masa mula"); return; }
-    calDayW(d).extra.push({id:uid("x"), ...(st ? {studentId:st.id} : {classId:k}), start:ui.p.tS, end:ui.p.tE, note:"", tick:true});
+    if(st ? sess(d).att[st.id] : on.some(x => held(x, d))){ toast("Kehadiran sudah direkod, tarikh ini tidak boleh dibuang"); return; }
+    const c = calDayW(d); on.forEach(x => { if(x.xid && (x.st || !st)) c.extra = c.extra.filter(e => e.id !== x.xid); });
+    c.extra = c.extra.filter(e => !(e.tick && (st ? e.studentId === st.id : !e.studentId && e.classId === k)));
+    if(st){ if(get().some(x => !x.cancelled)) c.cancel[k] = "-"; } else on.forEach(x => { if(!x.xid) c.cancel[x.key] = cutiNama(d) || "Cuti"; });
+  } else {
+    const c = calDayW(d); delete c.cancel[k]; mine.forEach(x => { if(x.key && (x.st || !st)) delete c.cancel[x.key]; });
+    if(!get().some(x => !x.cancelled)){
+      if(!ui.p.tS || !ui.p.tE || ui.p.tE <= ui.p.tS){ cleanCal(d); toast("Masa tamat mesti selepas masa mula"); return; }
+      c.extra.push({id:uid("x"), ...(st ? {studentId:st.id} : {classId:k}), start:ui.p.tS, end:ui.p.tE, note:"", tick:true});
+    }
   }
-  markDirty(); render();
+  cleanCal(d); markDirty(); render();
 }
-function tickView(m, cellsLead, days){
-  const k = ui.p.tick, st = k.startsWith("m:") ? student(k.slice(2)) : null; let cells = "", n = 0;
-  for(let i = 0; i < cellsLead; i++) cells += `<div class="c out"></div>`;
+function tickView(m, k){
+  const [y, mo] = m.split("-").map(Number), days = new Date(y, mo, 0).getDate(), lead = (new Date(y, mo-1, 1).getDay() + 6) % 7;
+  const st = k.startsWith("m:") ? student(k.slice(2)) : null; let cells = "", n = 0;
+  for(let i = 0; i < lead; i++) cells += `<div class="c out"></div>`;
   for(let dd = 1; dd <= days; dd++){
-    const d = `${m}-${String(dd).padStart(2,"0")}`, mine = sessionsOn(d).filter(x => tickMine(x, k)), on = mine.filter(x => !x.cancelled), grp = !mine.length && st ? studentSessions(st, d).filter(x => !x.cancelled) : [];
-    if(on.length || grp.length) n++;
-    const state = on.length ? "tk" : mine.length ? "tkx" : grp.length ? "tkc" : "", tm = on[0] || grp[0];
-    cells += `<button class="c ${state} ${d===today()?"today":""} ${cutiNama(d)?"hol":""}" data-tick="${d}" aria-pressed="${!!on.length}" aria-label="${dd} ${monthLabel(m)}${cutiNama(d) ? ", " + esc(cutiNama(d)) : ""}">${dd}<span class="tkm">✓</span><span class="tm">${tm ? t12(tm.start).replace(":00","") : state === "tkx" ? "Tiada" : ""}</span></button>`;
+    const d = `${m}-${String(dd).padStart(2,"0")}`, mine = st ? studentSessions(st, d) : sessionsOn(d).filter(x => tickMine(x, k)), on = mine.filter(x => !x.cancelled);
+    if(on.length) n++;
+    const state = on.length ? "tk" : mine.length ? "tkx" : "";
+    cells += `<button class="c ${state} ${d===today()?"today":""} ${cutiNama(d)?"hol":""}" data-tick="${d}" aria-pressed="${!!on.length}" aria-label="${dd} ${monthLabel(m)}${cutiNama(d) ? ", " + esc(cutiNama(d)) : ""}">${dd}<span class="tkm">✓</span><span class="tm">${on[0] ? t12(on[0].start).replace(":00","") : state ? "Tiada" : ""}</span></button>`;
   }
-  return {cells, n};
+  return {n, html:`<div class="cal">${["Isn","Sel","Rab","Kha","Jum","Sab","Aha"].map(x => `<div class="wd">${x}</div>`).join("")}${cells}</div>${holList(m)}`};
+}
+const tickTimeRow = () => `<div class="field" style="margin-bottom:0"><label>Masa untuk tarikh baru</label><div class="slot" style="margin-top:0"><input type="time" id="tkS" value="${ui.p.tS}" aria-label="Mula"><span>–</span><input type="time" id="tkE" value="${ui.p.tE}" aria-label="Tamat"></div></div>`;
+/* kalendar pilih hari dalam Kemajuan Murid */
+function jadualCard(st){
+  if(!ui.p.tS || !ui.p.tE) [ui.p.tS, ui.p.tE] = tickTime("m:" + st.id);
+  const m = ui.p.jm || (ui.p.jm = defMonth(st)), tv = tickView(m, "m:" + st.id), txt = slotsText(st);
+  return `<div class="card"><b>Jadual mengaji</b><div class="mute" style="margin:2px 0 12px">${txt ? esc(txt) + ". " : ""}Tekan tarikh untuk pilih hari ${esc(sName(st))} mengaji. Tekan lagi untuk buang.</div>
+    ${tickTimeRow()}
+    <div class="row between" style="margin:14px 0 10px"><button class="iconbtn" data-jshift="-1" aria-label="Bulan sebelum">‹</button><b style="font-size:16px">${monthLabel(m)}</b><button class="iconbtn" data-jshift="1" aria-label="Bulan seterusnya">›</button></div>
+    ${tv.html}
+    <button class="btn" id="jJpeg" style="margin-top:14px" ${tv.n ? "" : "disabled"}>${tv.n ? `Kongsi JPEG (${tv.n} hari)` : "Pilih hari dahulu"}</button>
+    <button class="btn ghost" id="kongsiJ" style="margin-top:10px">Lihat gambar dan teks WhatsApp</button></div>`;
 }
 function holList(m){
   const hs = Object.keys(CUTI).filter(d => d.startsWith(m)).sort();
@@ -731,12 +751,12 @@ function calendarView(){
   const lead = (new Date(y, mo-1, 1).getDay() + 6) % 7; // Isnin dulu
   if(ui.p.tick && !tickKeys().includes(ui.p.tick)) ui.p.tick = null;
   if(ui.p.tick){
-    const tv = tickView(m, lead, days);
+    const tv = tickView(m, ui.p.tick);
     return `<div class="card"><b>Tick tarikh kelas</b><div class="mute" style="margin:2px 0 12px">Pilih kelas atau murid, kemudian tekan tarikh. Tekan sekali lagi untuk buang.</div>
       <div class="field"><label>Untuk</label><select id="tkWho">${S.classes.map(c => `<option value="${c.id}" ${ui.p.tick===c.id?"selected":""}>${esc(c.name)} (semua murid)</option>`).join("")}${S.students.length ? `<optgroup label="Seorang murid">${S.students.map(st => `<option value="m:${st.id}" ${ui.p.tick==="m:"+st.id?"selected":""}>${esc(sName(st))}</option>`).join("")}</optgroup>` : ""}</select></div>
-      <div class="field" style="margin-bottom:0"><label>Masa untuk tarikh baru</label><div class="slot" style="margin-top:0"><input type="time" id="tkS" value="${ui.p.tS}" aria-label="Mula"><span>–</span><input type="time" id="tkE" value="${ui.p.tE}" aria-label="Tamat"></div></div></div>
+      ${tickTimeRow()}</div>
     <div class="card"><div class="row between" style="margin-bottom:10px"><button class="iconbtn" data-cshift="-1">‹</button><b style="font-size:16px">${monthLabel(m)}</b><button class="iconbtn" data-cshift="1">›</button></div>
-      <div class="cal">${["Isn","Sel","Rab","Kha","Jum","Sab","Aha"].map(x => `<div class="wd">${x}</div>`).join("")}${tv.cells}</div>${holList(m)}</div>
+      ${tv.html}</div>
     <button class="btn" id="tkDone">Siap (${tv.n} hari kelas)</button>`;
   }
   let cells = "", nPlan = 0, nCancel = 0, nGanti = 0, nHeld = 0;
@@ -818,7 +838,7 @@ V.hadir = () => {
   const d = ui.p.date || today(), cid = ui.p.cid || "all", c = klass(cid);
   topbar("Kehadiran Kelas", () => go(ui.p.from || "kelas", (ui.p.from || "kelas") === "kelas" ? {sel:d, cm:d.slice(0,7)} : {}));
   const s = sess(d), all = classStudents(cid), slotX = {}; sessionsOn(d).forEach(x => { if(x.st && !x.cancelled) slotX[x.st.id] = x; });
-  const isDue = st => !!slotX[st.id] || !slotsOn(st, d).length, list = all.filter(isDue).sort((a,b) => ((slotX[a.id]||{}).start||"").localeCompare((slotX[b.id]||{}).start||"")), rest = all.filter(st => !isDue(st));
+  const isDue = st => !!slotX[st.id] || (!slotsOn(st, d).length && !(calDay(d).cancel||{})["m:" + st.id]), list = all.filter(isDue).sort((a,b) => ((slotX[a.id]||{}).start||"").localeCompare((slotX[b.id]||{}).start||"")), rest = all.filter(st => !isDue(st));
   const marked = list.filter(st => s.att[st.id]).length;
   if(!all.length) return `<div class="card empty">Tiada murid dalam kelas ini.<br><br><button class="btn sm" data-q="tambah">Tambah murid</button></div>`;
   const li = st => { const a = s.att[st.id], r = s.rec[st.id], sx = slotX[st.id];
@@ -1054,11 +1074,12 @@ function bind(){
   }
 
   /* profil */
-  if($("kongsiJ")) $("kongsiJ").onclick = () => go("jadual", {id:ui.p.id});
+  if($("kongsiJ")) $("kongsiJ").onclick = () => go("jadual", {id:ui.p.id, jm:ui.p.jm});
+  if($("jJpeg")){ document.fonts.load('800 30px "Plus Jakarta Sans"').catch(() => {}); $("jJpeg").onclick = () => { jFile = jadualFile(student(ui.p.id), ui.p.jm).file; shareJadual(); }; on("[data-jshift]", el => { ui.p.jm = addMonth(ui.p.jm, Number(el.dataset.jshift)); saveUI(); render(); }); }
   if(ui.screen === "jadual" && student(ui.p.id)){ const st = student(ui.p.id), m = ui.p.jm;
     on("[data-jshift]", el => { ui.p.jm = addMonth(m, Number(el.dataset.jshift)); saveUI(); render(); });
-    if($("jKal")) $("jKal").onclick = () => { const k = slotsNow(st).length || !klass(st.classId) ? "m:" + st.id : st.classId, [tS, tE] = tickTime(k); go("kelas", {cm:m, tick:S.classes.length ? k : null, tS, tE}); };
-    if($("jEdit")) $("jEdit").onclick = () => go("editmurid", {id:st.id});
+    if($("jKal")) $("jKal").onclick = () => go("profil", {id:st.id, jm:m});
+    if($("jEdit")) $("jEdit").onclick = () => go("profil", {id:st.id, jm:m});
     if($("jCopy")) $("jCopy").onclick = () => copyText(jadualText(st, m), "Jadual disalin");
     if($("jShare")){ $("jShare").onclick = shareJadual; prepJadual(st, m); } }
   if($("edit")) $("edit").onclick = () => go("editmurid", {id:ui.p.id});
@@ -1076,7 +1097,7 @@ function bind(){
   if($("tkS")) $("tkS").onchange = () => { const len = Math.max(15, minOf(ui.p.tE) - minOf(ui.p.tS)); if(!$("tkS").value) return; ui.p.tS = $("tkS").value; ui.p.tE = $("tkE").value = addMin(ui.p.tS, len); saveUI(); };
   if($("tkE")) $("tkE").onchange = () => { if($("tkE").value) ui.p.tE = $("tkE").value; saveUI(); };
   if($("tkDone")) $("tkDone").onclick = () => { ui.p.tick = null; saveUI(); render(); window.scrollTo(0,0); toast("Jadual disimpan"); };
-  on("[data-tick]", el => toggleTick(el.dataset.tick));
+  on("[data-tick]", el => toggleTick(el.dataset.tick, ui.screen === "profil" ? "m:" + ui.p.id : ui.p.tick));
   on("[data-sel]", el => { ui.p.sel = el.dataset.sel; saveUI(); render(); });
   on("[data-hadir2]", el => go("hadir", {cid:el.dataset.hadir2, date:ui.p.sel || today(), from:"kelas"}));
   on("[data-cancel]", el => cancelSheet(el.dataset.cancel, ui.p.sel || today()));
@@ -1099,7 +1120,7 @@ function bind(){
   const di = $("date"); if(di) di.onchange = () => { ui.p.date = di.value || today(); saveUI(); render(); };
   on("[data-shift]", el => { ui.p.date = addDays(ui.p.date || today(), Number(el.dataset.shift)); saveUI(); render(); });
   on("[data-cid]", el => { ui.p.cid = el.dataset.cid; saveUI(); render(); });
-  if($("allH")) $("allH").onclick = () => { const s = sessW(ui.p.date || today()); const dd = ui.p.date || today(), due = new Set(sessionsOn(dd).filter(x => x.st && !x.cancelled).map(x => x.st.id)); classStudents(ui.p.cid).forEach(st => { if(slotsOn(st, dd).length && !due.has(st.id)) return; if(!s.att[st.id]) s.att[st.id] = "H"; }); markDirty(); render(); };
+  if($("allH")) $("allH").onclick = () => { const s = sessW(ui.p.date || today()); const dd = ui.p.date || today(), due = new Set(sessionsOn(dd).filter(x => x.st && !x.cancelled).map(x => x.st.id)); classStudents(ui.p.cid).forEach(st => { if((slotsOn(st, dd).length || (calDay(dd).cancel||{})["m:" + st.id]) && !due.has(st.id)) return; if(!s.att[st.id]) s.att[st.id] = "H"; }); markDirty(); render(); };
   on(".li[data-id] [data-att]", el => { const id = el.closest("[data-id]").dataset.id, s = sessW(ui.p.date || today()), k = el.dataset.att;
     if(s.att[id] === k) delete s.att[id]; else s.att[id] = k;
     if(s.att[id] !== "H" && s.rec[id]) delete s.rec[id];
