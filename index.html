@@ -23,38 +23,39 @@
   --blue:#2f6aa6;--blue-2:#e3eefa;--pink:#d4607e;--pink-2:#fbe6ec;--r:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:15px;line-height:1.45}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.45}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+b{font-weight:600}
 .top{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding-top:env(safe-area-inset-top)}
 .top .in{max-width:760px;margin:0 auto;height:56px;display:flex;align-items:center;gap:8px;padding:0 10px}
-.top h1{flex:1;margin:0;font-size:17px;font-weight:700;text-align:center}
-.top .brand{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:17px}
+.top h1{flex:1;margin:0;font-size:16px;font-weight:600;text-align:center}
+.top .brand{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px}
 .top .brand b{color:var(--yellow)}
-.top .tb{width:40px;height:40px;border:0;background:transparent;color:#fff;font-size:22px;border-radius:10px;display:grid;place-items:center}
+.top .tb{width:40px;height:40px;border:0;background:transparent;color:#fff;font-size:20px;border-radius:10px;display:grid;place-items:center}
 .wrap{max-width:760px;margin:0 auto;padding:14px 14px 150px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
 .row{display:flex;align-items:center;gap:10px}
 .between{justify-content:space-between}
-.mute{color:var(--mute);font-size:13px}
-.h2{font-weight:700;font-size:16px;margin:16px 2px 10px}
+.mute{color:var(--mute);font-size:14px}
+.h2{font-weight:600;font-size:16px;margin:16px 2px 10px}
 .hello{background:var(--yellow-2);border:1px solid #f1df95;border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.hello .t{font-size:13.5px;color:var(--yellow-ink)}
-.hello .n{font-size:20px;font-weight:800}
-.classcard{background:var(--yellow);border:0;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:8px;color:var(--ink)}
+.hello .t{font-size:14px;color:var(--yellow-ink)}
+.hello .n{font-size:20px;font-weight:600}
+.classcard{background:var(--yellow);border:0;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:8px;color:var(--ink)}
 .classcard .ic{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;flex:none}
 .classcard b{display:block}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
-.tile .v{font-size:22px;font-weight:800;line-height:1.2}
-.tile .l{font-size:11px;color:var(--mute);line-height:1.2}
+.tile .v{font-size:20px;font-weight:600;line-height:1.2}
+.tile .l{font-size:12px;color:var(--mute);line-height:1.2}
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.qa button{border:0;border-radius:14px;padding:14px 4px 10px;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qa button{background:var(--card);border:1px solid var(--line);color:#1a7741;border-radius:14px;padding:14px 4px 10px;font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:6px}
 .qa svg{width:28px;height:28px}
-.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:14px}
 .av.P{background:var(--pink-2);color:var(--pink)}
 .av.L{background:var(--blue-2);color:var(--blue)}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
 .pill.iqra{background:var(--yellow-2);color:var(--yellow-ink)}
 .pill.quran{background:var(--green-2);color:var(--green)}
 .pill.cls{background:#f1efe8;color:var(--mute)}
@@ -62,48 +63,49 @@ button{cursor:pointer}
 .pill.S{background:var(--yellow-2);color:var(--yellow-ink)}
 .pill.U{background:var(--red-2);color:var(--red)}
 .pill.none{background:#f1efe8;color:var(--mute)}
-.li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .li:last-child{border-bottom:0}
 .li .grow{flex:1;min-width:0}
-.li .nm{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .nm{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chev{color:var(--mute);font-size:20px}
 .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px}
-.search input{flex:1;border:0;outline:0;padding:11px 0;background:transparent}
+.search input[type=text]{flex:1;border-radius:0;border:0;outline:0;padding:12px 0;background:transparent}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}
-.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-weight:600;font-size:13px;white-space:nowrap}
-.chips button.on{background:var(--yellow);border-color:var(--yellow)}
-.fab{position:fixed;right:max(18px,calc(50% - 362px));bottom:92px;width:56px;height:56px;border-radius:50%;border:0;background:var(--yellow);font-size:30px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:4}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 12px;font-weight:500;font-size:14px;white-space:nowrap}
+.chips button.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.fab{position:fixed;right:max(18px,calc(50% - 362px));bottom:92px;width:56px;height:56px;border-radius:50%;border:0;background:var(--yellow);font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:4}
 .att{display:flex;gap:6px}
 .att button{width:38px;height:38px;border-radius:50%;border:0;background:#efede6;color:#9a9f9b;display:grid;place-items:center}
 .att button svg{width:18px;height:18px}
 .att .H.on{background:var(--green);color:#fff}
 .att .T.on{background:var(--red);color:#fff}
 .att .C.on{background:var(--amber);color:#fff}
-.reclink{border:0;background:none;padding:2px 0;font-size:12.5px;font-weight:600;color:var(--green)}
-.btn{border:0;background:var(--yellow);color:var(--ink);border-radius:12px;padding:13px 16px;font-weight:700;width:100%;font-size:15.5px}
+.reclink{text-align:left;border:0;background:none;padding:2px 0;font-size:12px;font-weight:500;color:var(--green)}
+.btn{border:0;background:var(--yellow);color:var(--ink);border-radius:12px;padding:12px 16px;font-weight:600;width:100%;font-size:16px}
 .btn.green{background:var(--green);color:#fff}
 .btn.ghost{background:transparent;border:1.5px solid var(--ink)}
 .btn.danger{background:transparent;border:1.5px solid var(--red);color:var(--red)}
-.btn.sm{width:auto;padding:8px 13px;font-size:13.5px;border-radius:10px}
+.btn.sm{width:auto;padding:8px 12px;font-size:14px;border-radius:10px}
 .tabs{display:flex;gap:6px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:#ebe8df;border-radius:10px;padding:9px 4px;font-weight:600;font-size:13.5px;color:var(--mute)}
-.tabs button.on{background:var(--yellow);color:var(--ink)}
+.tabs button{flex:1;border:0;background:#ebe8df;border-radius:10px;padding:8px 4px;font-weight:500;font-size:14px;color:var(--mute)}
+.tabs button.on{background:var(--dark);color:#fff}
 .frow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.frow>label{width:96px;flex:none;font-weight:600;font-size:14px}
+.frow>label{width:96px;flex:none;font-weight:500;font-size:14px}
 .frow .ctl{flex:1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
-.field label{font-size:12.5px;color:var(--mute);font-weight:600}
-input[type=text],input[type=tel],input[type=number],input[type=time],input[type=date],select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;min-width:0;width:100%}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-size:12px;color:var(--mute);font-weight:500}
+input[type=text],input[type=tel],input[type=number],input[type=time],input[type=date],select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-width:0;width:100%}
 textarea{resize:vertical;min-height:70px}
-.radio{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-weight:600;display:flex;align-items:center;gap:8px;justify-content:center}
+.radio{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:500;display:flex;align-items:center;gap:8px;justify-content:center}
 .radio i{width:16px;height:16px;border-radius:50%;border:2px solid #b9bdb9;display:inline-block}
-.radio.on{border-color:var(--yellow);background:var(--yellow-2)}
+.radio.on{border-color:var(--dark);background:#eef2ee}
 .radio.on i{border:5px solid var(--ink)}
 .stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;flex:1}
-.stepper button{border:0;background:#f3f1ea;width:36px;height:42px;font-size:18px;flex:none}
-.stepper input{border:0;border-radius:0;text-align:center;padding:9px 0;width:100%}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stepper button{border:0;background:#f3f1ea;width:34px;height:44px;font-size:20px;flex:none}
+.stepper input[type=number]{-moz-appearance:textfield;appearance:textfield;background:none;border:0;border-radius:0;text-align:center;padding:8px 0;width:100%}
 .stbtn{display:flex;gap:8px}
-.stbtn button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 4px;font-weight:700;font-size:14px}
+.stbtn button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 4px;font-weight:600;font-size:14px}
 .stbtn .L.on{background:var(--green);border-color:var(--green);color:#fff}
 .stbtn .S.on{background:var(--yellow);border-color:var(--yellow)}
 .stbtn .U.on{background:var(--red);border-color:var(--red);color:#fff}
@@ -117,73 +119,73 @@ textarea{resize:vertical;min-height:70px}
 .js .dot.now{background:var(--blue);color:#fff;box-shadow:0 0 0 4px var(--blue-2)}
 .js .dot.todo{background:#fff;border:2px solid #c9ccc8}
 .js:not(:last-child)::after{content:"";position:absolute;left:11px;top:30px;bottom:-10px;width:2px;background:#d7dad6}
-.js .t{font-weight:700;width:76px}
+.js .t{font-weight:600;width:76px}
 .tl{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .tl:last-child{border-bottom:0}
-.tl .d{width:78px;flex:none;color:var(--mute);font-size:12.5px}
+.tl .d{width:78px;flex:none;color:var(--mute);font-size:12px}
 .rpt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .rpt .hd{background:#196b3d;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.rpt .hd b{font-size:17px}
+.rpt .hd b{font-size:16px}
 .rpt .bd{padding:14px 16px}
-.rpt .ln{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rpt .ln{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .rpt .ln:last-child{border-bottom:0}
-.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#1f9d55;color:#fff;border-radius:12px;padding:13px;font-weight:700;text-decoration:none;margin-top:12px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;background:#1f9d55;color:#fff;border-radius:12px;padding:12px;font-weight:600;text-decoration:none;margin-top:12px}
 .legend{display:flex;flex-direction:column;gap:10px;flex:1}
 .legend div{display:flex;align-items:center;gap:8px;font-size:14px}
 .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .legend b{margin-left:auto}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2>*{min-width:0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mgrid div{border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;font-size:12.5px;font-weight:600;color:#9a9f9b;background:#faf9f5}
-.daypick{display:flex;gap:5px;flex-wrap:wrap}
-.daypick button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;font-size:13px;font-weight:600}
-.daypick button.on{background:var(--yellow);border-color:var(--yellow)}
+.mgrid div{border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;font-size:12px;font-weight:500;color:#9a9f9b;background:#faf9f5}
+.daypick{display:flex;gap:4px;flex-wrap:wrap}
+.daypick button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:500}
+.daypick button.on{background:var(--dark);border-color:var(--dark);color:#fff}
 .datebar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .datebar input{flex:1}
-.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;width:42px;height:42px;font-size:18px;flex:none}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;width:42px;height:42px;font-size:20px;flex:none}
 .bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
 .bnav .in{max-width:760px;margin:0 auto;display:flex;padding:6px 6px}
-.bnav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--mute);padding:6px 2px;border-radius:12px}
+.bnav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:500;color:var(--mute);padding:6px 2px;border-radius:12px}
 .bnav button svg{width:22px;height:22px}
-.bnav button.on{background:var(--yellow);color:var(--ink)}
+.bnav button.on{background:#e4ebe5;color:var(--dark)}
 .savebar{display:none!important;position:fixed;left:0;right:0;bottom:64px;padding:0 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;transform:translateY(200%);transition:transform .2s;z-index:5;pointer-events:none}
 .savebar.show{transform:none}
 .savebar .in{max-width:736px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--dark);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.savebar .btn{width:auto;padding:9px 16px}
+.savebar .btn{width:auto;padding:8px 16px}
 .upd{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));padding:0 12px;display:flex;justify-content:center;z-index:8;pointer-events:none}
 .upd .in{width:100%;max-width:736px;background:var(--dark);color:#fff;border-radius:16px;padding:14px;pointer-events:auto;box-shadow:0 6px 20px rgba(0,0,0,.28)}
 .upd .bt{display:flex;gap:8px;margin-top:12px}.upd .bt .btn{flex:1}.upd .later{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;flex:0 0 auto!important;width:auto}
-.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:9px 14px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.show{opacity:1}
 .empty{text-align:center;padding:26px 10px;color:var(--mute)}
 .bottomact{margin-top:14px}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:10;display:flex;align-items:flex-end;justify-content:center}
 .sheet .box{background:#fff;border-radius:18px 18px 0 0;padding:18px;width:100%;max-width:760px}
-table.t{width:100%;border-collapse:collapse;font-size:13.5px}
-table.t th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line)}
-table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.t td{padding:8px 4px;border-bottom:1px solid var(--line)}
 .feehead{background:var(--dark);color:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px}
-.feehead .big{font-size:26px;font-weight:800}
+.feehead .big{font-size:26px;font-weight:600}
 .feehead .progress{background:rgba(255,255,255,.18)}
 .feehead .progress i{background:var(--yellow)}
 .mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.mnav button{border:0;background:rgba(255,255,255,.12);color:#fff;width:36px;height:36px;border-radius:10px;font-size:18px}
+.mnav button{border:0;background:rgba(255,255,255,.12);color:#fff;width:36px;height:36px;border-radius:10px;font-size:20px}
 .pill.paid{background:var(--green-2);color:var(--green)}
 .pill.due{background:var(--red-2);color:var(--red)}
 .pill.free{background:#efe7fb;color:#7b53c1}
 .methods{display:flex;gap:6px;flex-wrap:wrap}
-.methods button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-weight:600;font-size:13.5px}
-.methods button.on{border-color:var(--yellow);background:var(--yellow-2)}
+.methods button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:500;font-size:14px}
+.methods button.on{border-color:var(--dark);background:#eef2ee}
 .sheet .box{max-height:88vh;overflow:auto}
 .feecard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px;width:100%;text-align:left}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal .wd{text-align:center;font-size:11.5px;font-weight:700;color:var(--mute);padding:4px 0}
-.cal .c{border:0;background:#faf9f5;border-radius:10px;min-height:62px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;font-size:14px;min-width:0;overflow:hidden}
+.cal .wd{text-align:center;font-size:12px;font-weight:600;color:var(--mute);padding:4px 0}
+.cal .c{border:0;background:#faf9f5;border-radius:10px;min-height:62px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:500;font-size:14px;min-width:0;overflow:hidden}
 .cal .lbls{display:flex;flex-direction:column;gap:2px;width:100%}
-.cal .lb{display:block;font-size:9.5px;line-height:1.25;font-weight:700;border-radius:4px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.cal .lb{display:block;font-size:10px;line-height:1.25;font-weight:600;border-radius:4px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .lb.st-held{background:var(--green);color:#fff}.lb.st-plan{background:var(--yellow);color:var(--ink)}.lb.st-ganti{background:var(--blue);color:#fff}.lb.st-cancel{background:var(--red-2);color:var(--red);text-decoration:line-through}.lb.st-miss{background:#e4e5e1;color:#6c736e}
 .cal .c.sel .lb{box-shadow:0 0 0 1px rgba(255,255,255,.6)}
-@media (min-width:600px){.cal .lb{font-size:11px;padding:2px 5px}.cal .c{min-height:72px}}
+@media (min-width:600px){.cal .lb{font-size:12px;padding:2px 4px}.cal .c{min-height:72px}}
 .cal .c.out{visibility:hidden}
 .cal .c.today{box-shadow:inset 0 0 0 2px var(--yellow)}
 .cal .c.sel{background:var(--dark);color:#fff}
@@ -193,51 +195,51 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 .cal .c.hol{color:var(--red)}.cal .c.hol.sel{color:#ffb9b3}
 .btn:disabled{opacity:.5}
 .lb.st-hol,.st-hol{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1px #eda9a3}
-.hols{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px}.hols div{display:flex;gap:10px;padding:3px 0}.hols b{width:52px;flex:none;color:var(--red)}
+.hols{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}.hols div{display:flex;gap:10px;padding:3px 0}.hols b{width:52px;flex:none;color:var(--red)}
 .cal .c.tk{background:var(--yellow);color:var(--ink)}.cal .c.tk.hol{color:#9b1c14}.cal .c.tkc{background:var(--yellow-2);color:var(--yellow-ink)}.cal .c.tkx{background:var(--red-2);color:var(--red)}
-.cal .tm{font-size:10px;font-weight:700;line-height:1.2}.cal .tkm{display:grid;place-items:center;width:16px;height:16px;border:1.5px solid #c9ccc8;border-radius:5px;background:#fff;font-size:11px;font-weight:800;line-height:1;color:transparent}.cal .c.tk .tkm{border-color:var(--ink);background:var(--ink);color:#fff}
+.cal .tm{font-size:10px;font-weight:600;line-height:1.2}.cal .tkm{display:grid;place-items:center;width:16px;height:16px;border:1.5px solid #c9ccc8;border-radius:5px;background:#fff;font-size:12px;font-weight:600;line-height:1;color:transparent}.cal .c.tk .tkm{border-color:var(--ink);background:var(--ink);color:#fff}
 .calleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
-.calleg span{display:flex;align-items:center;gap:5px}
+.calleg span{display:flex;align-items:center;gap:4px}
 .calleg i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .sess{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
 .sess.cancel{background:var(--red-2);border-color:#f1c4bf}
 .sess.ganti{background:var(--blue-2);border-color:#c4d8ee}
 .reasons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.reasons button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-weight:600;font-size:13px}
-.reasons button.on{border-color:var(--yellow);background:var(--yellow-2)}
+.reasons button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font-weight:500;font-size:14px}
+.reasons button.on{border-color:var(--dark);background:#eef2ee}
 .slot{display:flex;align-items:center;gap:8px;margin-top:8px}.slot b{width:58px;flex:none;font-size:14px}.slot input[type=time]{flex:1;padding:10px 6px;text-align:center}.slot input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0}.slot input{position:relative}
 .jpic{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
 .lb.more{background:transparent!important;color:var(--mute);text-align:center}.cal .c.sel .lb.more{color:#fff;box-shadow:none}
 /* pemilih masa 12 jam */
-.jamb{flex:1;width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 6px;font-weight:600;text-align:center;white-space:nowrap}
-.jamsheet{z-index:12}.jamsheet .now{font-size:38px;font-weight:800;text-align:center;line-height:1.1;margin:2px 0 12px}
+.jamb{flex:1;width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 6px;font-weight:500;text-align:center;white-space:nowrap}
+.jamsheet{z-index:12}.jamsheet .now{font-size:26px;font-weight:600;text-align:center;line-height:1.1;margin:2px 0 12px}
 .jamsheet .g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 14px}.jamsheet .g.dua{grid-template-columns:1fr 1fr}
-.jamsheet .g button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:16px;padding:0}.jamsheet .g button.on{background:var(--yellow);border-color:var(--yellow);font-weight:800}
+.jamsheet .g button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:500;font-size:16px;padding:0}.jamsheet .g button.on{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:600}
 /* gerakan */
-button,.wa,.li[data-profil],.li[data-pay],.li[data-rekod]{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .2s;touch-action:manipulation}
-button:active:not(:disabled){transform:scale(.93);transition-duration:.1s}
+button,.wa,.li[data-profil],.li[data-pay],.li[data-rekod]{transition:transform .16s cubic-bezier(.22,1,.36,1),background-color .16s;touch-action:manipulation}
+button:active:not(:disabled){transform:scale(.97)}
 .btn:not(.sm):active:not(:disabled),.classcard:active,.feecard:active,.wa:active,.bento button:active{transform:scale(.98)}
 .li[data-profil]:active,.li[data-pay]:active,.li[data-rekod]:active{background:var(--yellow-2);transition-duration:.05s}
-.pop{animation:pop .34s cubic-bezier(.34,1.56,.64,1)}@keyframes pop{from{transform:scale(.55)}}
+.pop{animation:pop .18s cubic-bezier(.22,1,.36,1)}@keyframes pop{from{transform:scale(.86)}}
 #app.masuk{animation:pudar .2s ease-out}@keyframes pudar{from{opacity:0}}
-.sheet{animation:pudar .18s ease-out}.sheet .box{animation:naik .34s cubic-bezier(.22,1.1,.36,1)}@keyframes naik{from{transform:translateY(60px)}}
-.upd .in{animation:naik .34s cubic-bezier(.22,1.1,.36,1)}
+.sheet{animation:pudar .18s ease-out}.sheet .box{animation:naik .32s cubic-bezier(.22,1,.36,1)}@keyframes naik{from{transform:translateY(24px)}}
+.upd .in{animation:naik .32s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* skrin utama */
 .card.row>.grow{flex:1;min-width:0}
 .bento{display:grid;grid-template-columns:1.1fr 1fr;gap:8px;margin-top:6px}
 .bento>*{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-align:left}
 .bento .besar{grid-row:span 2;background:#1a7741;border-color:#1a7741;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
-.bento .besar .v{font-size:60px;font-weight:800;line-height:1;letter-spacing:-.02em;margin:10px 0 6px}
-.bento .besar .l{font-size:15px;font-weight:700}.bento .besar .s{font-size:13px}
+.bento .besar .v{font-size:56px;font-weight:600;line-height:1;letter-spacing:-.02em;margin:10px 0 6px}
+.bento .besar .l{font-size:16px;font-weight:600}.bento .besar .s{font-size:14px}
 .bento .besar .progress{flex:none;height:8px;background:rgba(255,255,255,.28);margin-top:8px}.bento .besar .progress i{background:var(--yellow)}
-.bento .v2{font-size:26px;font-weight:800;line-height:1.15}.bento .l2{font-size:12.5px;color:var(--mute);line-height:1.25}
+.bento .v2{font-size:26px;font-weight:600;line-height:1.15}.bento .l2{font-size:12px;color:var(--mute);line-height:1.25}
 .bento .dua{padding:0;border:0;background:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.bento .dua>*{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 10px;text-align:left}
-.feecard .amt{font-size:22px;font-weight:800;line-height:1.25}
+.feecard .amt{font-size:20px;font-weight:600;line-height:1.25}
 /* corak pada kad salam */
 .hello{position:relative;isolation:isolate;overflow:hidden}
 .hello::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:#7a5c00;opacity:.15;-webkit-mask:var(--corak) 0 0/64px;mask:var(--corak) 0 0/64px;--corak:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M40 11.7 48.3 20H60V31.7L68.3 40 60 48.3V60H48.3L40 68.3 31.7 60H20V48.3L11.7 40 20 31.7V20H31.7ZM40 0V11.7M40 68.3V80M0 40H11.7M68.3 40H80M0 0 20 20M80 0 60 20M0 80 20 60M80 80 60 60'/%3E%3C/svg%3E")}
-@media (max-width:400px){.bento .besar .v{font-size:52px}.tile .v{font-size:19px}.qa button{font-size:11.5px}.frow>label{width:82px}}
+@media (max-width:400px){.bento .besar .v{font-size:56px}.tile .v{font-size:20px}.qa button{font-size:12px}.frow>label{width:82px}}
 </style>
 </head>
 <body>
@@ -253,7 +255,7 @@ button:active:not(:disabled){transform:scale(.93);transition-duration:.1s}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.5.1";
+const APP_VERSION = "1.6.0";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -529,13 +531,13 @@ V.utama = () => {
   const nDue = S.students.filter(st => studentSessions(st, d).some(x => !x.cancelled)).length;
   const belum = S.students.filter(st => s.att[st.id] === "H" && !s.rec[st.id]);
   return `
-  <div class="hello"><div class="av ${"L"}" style="width:54px;height:54px;background:#fff;color:var(--yellow-ink);font-size:18px">${initials(S.settings.teacher)}</div>
+  <div class="hello"><div class="av ${"L"}" style="width:54px;height:54px;background:#fff;color:var(--yellow-ink);font-size:20px">${initials(S.settings.teacher)}</div>
     <div><div class="t">Assalamualaikum,</div><div class="n">${esc(S.settings.teacher)}</div></div></div>
   ${!S.classes.length ? `<div class="card" style="border-color:var(--yellow);background:var(--yellow-2)"><b>Selamat datang!</b><div class="mute" style="margin:4px 0 10px">Mula dengan tambah kelas anda, kemudian tambah murid.</div><button class="btn sm" id="startKelas">+ Tambah kelas pertama</button></div>` : ""}
   ${needsBackup() ? `<div class="card row" style="border-color:#f1c4bf;background:var(--red-2)"><div class="grow"><b>Sandaran data</b><div class="mute">${S.settings.lastBackup ? "Sandaran terakhir " + fmt(iso(S.settings.lastBackup)) : "Belum pernah buat sandaran"}. Data hanya disimpan dalam peranti ini.</div></div><button class="btn sm" id="bkNow">Sandar</button></div>` : ""}
   <div class="row between" style="margin:0 2px 8px"><b>Kelas Hari Ini</b><span class="mute">${dayName(d)}, ${fmt(d)}</span></div>
-  ${tc.length ? tc.map(c => `<button class="classcard" data-hadir="${c.id}"><span class="ic">${ICON.play}</span><span style="flex:1"><b>${esc(c.st ? sName(c.st) : c.name)}${c.ganti ? " · Kelas ganti" : ""}</b><span style="font-size:13px">${t12(c.start)} – ${t12(c.end)} · ${c.st ? esc(c.name) : c.n + " murid"}</span></span><span style="font-size:20px">›</span></button>`).join("")
-    : `<button class="classcard" data-hadir="all" style="background:var(--yellow-2)"><span class="ic">${ICON.play}</span><span style="flex:1"><b>Tiada kelas dijadualkan hari ini</b><span style="font-size:13px">Tekan untuk buka kehadiran juga</span></span><span style="font-size:20px">›</span></button>`}
+  ${tc.length ? tc.map(c => `<button class="classcard" data-hadir="${c.id}"><span class="ic">${ICON.play}</span><span style="flex:1"><b>${esc(c.st ? sName(c.st) : c.name)}${c.ganti ? " · Kelas ganti" : ""}</b><span style="font-size:14px">${t12(c.start)} – ${t12(c.end)} · ${c.st ? esc(c.name) : c.n + " murid"}</span></span><span style="font-size:20px">›</span></button>`).join("")
+    : `<button class="classcard" data-hadir="all" style="background:var(--yellow-2)"><span class="ic">${ICON.play}</span><span style="flex:1"><b>Tiada kelas dijadualkan hari ini</b><span style="font-size:14px">Tekan untuk buka kehadiran juga</span></span><span style="font-size:20px">›</span></button>`}
   ${tcCancel.map(x => `<div class="sess cancel" style="margin:0 0 8px"><b>${esc(xTitle(x))}</b> dibatalkan hari ini<div class="mute">Sebab: ${esc(x.cancelled)}</div></div>`).join("")}
   <div class="bento">
     <button class="besar" data-hadir="${tc.length === 1 ? tc[0].id : "all"}"><span class="l">Hadir hari ini</span><span><span class="v" style="display:block">${H}</span><span class="s">${nDue ? `daripada ${nDue} murid` : "Tiada kelas hari ini"}</span>${nDue ? `<span class="progress" style="display:block"><i style="width:${Math.min(100, Math.round(H/nDue*100))}%"></i></span>` : ""}</span></button>
@@ -543,15 +545,15 @@ V.utama = () => {
     <div class="dua"><div><div class="v2" style="color:${T ? "var(--red)" : "inherit"}">${T}</div><div class="l2">Tidak hadir</div></div><button data-nav2="kelas"><div class="v2">${S.classes.length}</div><div class="l2">Kelas</div></button></div>
   </div>
   ${(() => { const fs = monthSummary(ym()), late = new Date().getDate() > Number(S.settings.fee.dueDay);
-    return `<button class="feecard" id="feeCard"><div style="width:44px;height:44px;border-radius:12px;background:var(--yellow-2);display:grid;place-items:center;font-size:22px;flex:none">💰</div>
-    <div style="flex:1"><div class="mute" style="font-weight:600">Yuran ${monthLabel(ym())}</div><div class="amt">${rm(fs.got)} <span class="mute" style="font-weight:500">/ ${rm(fs.due)}</span></div><div class="mute">${fs.paid} dibayar · <span style="color:${fs.unpaid && late ? "var(--red)" : "inherit"}">${fs.unpaid} belum</span></div>
+    return `<button class="feecard" id="feeCard"><div style="width:44px;height:44px;border-radius:12px;background:var(--yellow-2);display:grid;place-items:center;font-size:20px;flex:none">💰</div>
+    <div style="flex:1"><div class="mute" style="font-weight:500">Yuran ${monthLabel(ym())}</div><div class="amt">${rm(fs.got)} <span class="mute" style="font-weight:500">/ ${rm(fs.due)}</span></div><div class="mute">${fs.paid} dibayar · <span style="color:${fs.unpaid && late ? "var(--red)" : "inherit"}">${fs.unpaid} belum</span></div>
     <div class="progress" style="height:8px;margin-top:6px"><i style="width:${fs.pct}%"></i></div></div><span class="chev">›</span></button>`; })()}
   <div class="h2">Tindakan Pantas</div>
   <div class="qa">
-    <button data-q="hadir" style="background:var(--blue-2);color:var(--blue)">${ICON.check}<span style="color:var(--ink)">Kehadiran</span></button>
-    <button data-q="rekod" style="background:var(--green-2);color:var(--green)">${ICON.book}<span style="color:var(--ink)">Rekod Ngaji</span></button>
-    <button data-q="tambah" style="background:#efe7fb;color:#7b53c1">${ICON.user}<span style="color:var(--ink)">Tambah Murid</span></button>
-    <button data-q="laporan" style="background:var(--red-2);color:var(--red)">${ICON.chart}<span style="color:var(--ink)">Laporan</span></button>
+    <button data-q="hadir">${ICON.check}<span style="color:var(--ink)">Kehadiran</span></button>
+    <button data-q="rekod">${ICON.book}<span style="color:var(--ink)">Rekod Ngaji</span></button>
+    <button data-q="tambah">${ICON.user}<span style="color:var(--ink)">Tambah Murid</span></button>
+    <button data-q="laporan">${ICON.chart}<span style="color:var(--ink)">Laporan</span></button>
   </div>
   ${belum.length ? `<div class="h2">Belum direkod hari ini (${belum.length})</div><div class="card" style="padding:4px 14px">${belum.map(st => `<div class="li" data-rekod="${st.id}"><div class="av ${st.gender}">${initials(st.name)}</div><div class="grow"><div class="nm">${esc(st.name)}</div><div class="mute">Mula: ${posText(startFor(st,d))}</div></div><span class="chev">›</span></div>`).join("")}</div>` : ""}`;
 };
@@ -622,7 +624,7 @@ V.editmurid = () => {
       <div class="field"><label>Iqra' (1–6)</label><select name="book">${[1,2,3,4,5,6].map(n => `<option ${Number(f.book)===n?"selected":""}>${n}</option>`).join("")}</select></div>
       <div class="field"><label>Muka surat mula</label><input type="number" name="page" min="1" value="${f.page}"></div>
       <div class="field"><label>No. telefon ibu bapa</label><input type="tel" name="phone" value="${esc(f.phone)}" placeholder="012-3456789"></div>
-      <div class="field"><label>Yuran bulanan (RM)</label><input type="number" name="fee" min="0" step="0.5" value="${f.fee ?? ""}" placeholder="Default ${S.settings.fee.amount}"></div>
+      <div class="field"><label>Yuran bulanan (RM)</label><input type="number" name="fee" min="0" step="0.5" value="${f.fee ?? ""}" placeholder="Biasa ${S.settings.fee.amount}"></div>
       <div class="field"><label>Mula bayar yuran</label><input type="month" name="joined" value="${f.joined || ym()}" style="border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;width:100%"></div>
     </div>
     <p class="mute" style="margin-top:0">Yuran: biarkan kosong untuk kadar biasa, isi 0 untuk percuma (cth: anak yatim, adik-beradik).</p>
@@ -642,13 +644,13 @@ V.profil = () => {
     const steps = [1,2,3,4,5,6].map(b => ({label:`Iqra' ${b}`, level:"iqra", book:b})).concat([{label:"Al-Quran", level:"quran", book:1}]);
     const curIdx = c.level === "quran" ? 6 : c.book - 1;
     body = jadualCard(st) + `<div class="card"><b>Kedudukan Semasa</b>
-      <div class="poscard" style="margin-top:10px"><div class="row" style="gap:8px;font-weight:800;font-size:17px"><span style="color:var(--green);display:grid">${ICON.book.replace('<svg','<svg width="22" height="22"')}</span>${c.level==="iqra"?`Iqra' ${c.book}`:"Al-Quran"}</div>
+      <div class="poscard" style="margin-top:10px"><div class="row" style="gap:8px;font-weight:600;font-size:16px"><span style="color:var(--green);display:grid">${ICON.book.replace('<svg','<svg width="22" height="22"')}</span>${c.level==="iqra"?`Iqra' ${c.book}`:"Al-Quran"}</div>
       <div class="mute" style="margin:2px 0 8px">Muka surat ${c.page} / ${total}${c.fresh?" (tahap mula)":""}</div>
       <div class="row"><div class="progress"><i style="width:${p}%"></i></div><b>${p}%</b></div></div></div>
       <div class="card"><b>Perjalanan Bacaan</b><div class="journey" style="margin-top:8px">${steps.map((s,i) => {
         if(i < curIdx){ const last = all.filter(r => r.level===s.level && (s.level==="quran" || r.book===s.book)).pop();
           return `<div class="js"><span class="dot done">${ICON.check.replace('<svg','<svg width="13" height="13"')}</span><span class="t">${s.label}</span><span class="mute">✓ Selesai${last?` (${fmt(last.date)})`:""}</span></div>`; }
-        if(i === curIdx) return `<div class="js"><span class="dot now">●</span><span class="t">${s.label}</span><span class="mute" style="color:var(--blue);font-weight:600">Sedang (m/s ${c.page} / ${total})</span></div>`;
+        if(i === curIdx) return `<div class="js"><span class="dot now">●</span><span class="t">${s.label}</span><span class="mute" style="color:var(--blue);font-weight:500">Sedang (m/s ${c.page} / ${total})</span></div>`;
         return `<div class="js"><span class="dot todo"></span><span class="t" style="color:var(--mute)">${s.label}</span><span class="mute">Belum bermula</span></div>`;
       }).join("")}</div></div>` + (() => { const ar = arrears(st), f = feeOf(st), pm = payment(st, ym());
         return `<div class="card"><div class="row between"><b>Yuran</b><span class="mute">${f > 0 ? rm(f) + " / bulan" : "Percuma"}</span></div>
@@ -662,7 +664,7 @@ V.profil = () => {
     const all = recs(st.id).reverse();
     body = `<div class="card">${all.length ? all.map(r => `<div class="tl"><div class="d">${fmt(r.date)}</div><div style="flex:1"><div>${posText(r)} <span class="pill ${r.status||"none"}">${STATUS[r.status]||"-"}</span></div>${r.note?`<div class="mute">${esc(r.note)}</div>`:""}</div></div>`).join("") : `<div class="empty">Belum ada rekod bacaan.</div>`}</div>`;
   } else body = parentReport(st);
-  return `<div class="card row"><div class="av ${st.gender}" style="width:50px;height:50px">${initials(st.name)}</div><div class="grow" style="flex:1"><div style="font-weight:800;font-size:17px">${esc(st.name)}</div><div class="row" style="gap:6px;margin-top:3px">${lvlPill(c)}${k?`<span class="pill cls">${esc(k.name)}</span>`:""}</div></div><button class="btn ghost sm" id="edit">Edit</button></div>
+  return `<div class="card row"><div class="av ${st.gender}" style="width:50px;height:50px">${initials(st.name)}</div><div class="grow" style="flex:1"><div style="font-weight:600;font-size:16px">${esc(st.name)}</div><div class="row" style="gap:6px;margin-top:3px">${lvlPill(c)}${k?`<span class="pill cls">${esc(k.name)}</span>`:""}</div></div><button class="btn ghost sm" id="edit">Edit</button></div>
   <div class="tabs">${[["kemajuan","Kemajuan"],["graf","Graf"],["sejarah","Sejarah"],["laporan","Laporan"]].map(([k2,l]) => `<button data-tab="${k2}" class="${tab===k2?"on":""}">${l}</button>`).join("")}</div>${body}`;
 };
 
@@ -675,20 +677,19 @@ function attStats(id, from, to){
 function progressChart(all){
   if(all.length < 2) return `<div class="empty">Graf dipaparkan selepas sekurang-kurangnya 2 rekod bacaan.</div>`;
   const pts = all.map(r => ({d:r.date, y:absIndex(r.level, r.book, r.to)}));
-  const W = 640, H = 220, pl = 40, pr = 12, pt = 12, pb = 30;
+  const W = 340, H = 180, pl = 12, pr = 12, pt = 12, pb = 28;
   const t0 = new Date(pts[0].d).getTime(), t1 = new Date(pts[pts.length-1].d).getTime() || t0 + 1;
   const ymin = Math.min(...pts.map(p => p.y)), ymax = Math.max(...pts.map(p => p.y)), yr = Math.max(1, ymax - ymin);
   const X = d => pl + (t1 === t0 ? 0 : (new Date(d).getTime() - t0) / (t1 - t0)) * (W - pl - pr);
   const Y = y => pt + (1 - (y - ymin) / yr) * (H - pt - pb);
   const path = pts.map((p,i) => `${i?"L":"M"}${X(p.d).toFixed(1)},${Y(p.y).toFixed(1)}`).join("");
   const area = path + `L${X(pts[pts.length-1].d).toFixed(1)},${H-pb}L${X(pts[0].d).toFixed(1)},${H-pb}Z`;
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:8px">
+  return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:480px;height:auto;margin-top:8px">
     <line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="#ddd"/>
     <path d="${area}" fill="#1f8a4c" opacity=".12"/><path d="${path}" fill="none" stroke="#1f8a4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     ${pts.map(p => `<circle cx="${X(p.d).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="4" fill="#1f8a4c"/>`).join("")}
-    <text x="${pl}" y="${H-8}" font-size="13" fill="#888">${fmt(pts[0].d)}</text>
-    <text x="${W-pr}" y="${H-8}" font-size="13" fill="#888" text-anchor="end">${fmt(pts[pts.length-1].d)}</text>
-    <text x="${pl-6}" y="${Y(ymax)+4}" font-size="12" fill="#888" text-anchor="end">↑</text>
+    <text x="${pl}" y="${H-8}" font-size="11.5" fill="#6c736e">${fmt(pts[0].d)}</text>
+    <text x="${W-pr}" y="${H-8}" font-size="11.5" fill="#6c736e" text-anchor="end">${fmt(pts[pts.length-1].d)}</text>
   </svg><div class="mute">Garis naik = murid bergerak ke muka surat / buku seterusnya.</div>`;
 }
 
@@ -702,11 +703,11 @@ function parentReport(st){
   const text = `Assalamualaikum. Laporan Ngaji ${st.name.replace(/^Contoh:\s*/,"")}\nTempoh: ${fmt(from)} – ${fmt(to)}\n\n✅ Kehadiran: ${a.H} / ${a.n} sesi${a.n?` (${a.pct}%)`:""}\n📖 Bacaan: ${bacaan}\n📊 Status terkini: ${status}\n📍 Kedudukan semasa: ${c.level==="iqra"?"Iqra' "+c.book:"Al-Quran"} m/s ${c.page}${notes.length?`\n\n📝 Catatan Guru:\n${notes.join("\n")}`:""}\n\n— ${S.settings.teacher}`;
   let phone = String(st.phone||"").replace(/\D/g,""); if(phone.startsWith("0")) phone = "6" + phone;
   return `<div class="chips">${[["7","Mingguan"],["30","30 hari"],["90","90 hari"]].map(([k,l]) => `<button data-range="${k}" class="${range===k?"on":""}">${l}</button>`).join("")}</div>
-  <div class="rpt"><div class="hd"><span style="display:grid;color:var(--yellow)">${ICON.book.replace('<svg','<svg width="30" height="30"')}</span><div><b>NUR Ngaji Manager</b><div style="font-size:13px;opacity:.85">Laporan ${range==="7"?"Mingguan":range+" Hari"}</div></div></div>
-    <div class="bd"><div class="mute">Laporan Ngaji</div><div style="font-weight:800;font-size:18px">${esc(st.name)}</div><div class="mute" style="margin-bottom:6px">${fmt(from)} – ${fmt(to)}</div>
+  <div class="rpt"><div class="hd"><span style="display:grid;color:var(--yellow)">${ICON.book.replace('<svg','<svg width="30" height="30"')}</span><div><b>NUR Ngaji Manager</b><div style="font-size:14px;opacity:.85">Laporan ${range==="7"?"Mingguan":range+" Hari"}</div></div></div>
+    <div class="bd"><div class="mute">Laporan Ngaji</div><div style="font-weight:600;font-size:20px">${esc(st.name)}</div><div class="mute" style="margin-bottom:6px">${fmt(from)} – ${fmt(to)}</div>
       <div class="ln"><span style="color:var(--green)">✅</span><span><b>Kehadiran:</b> ${a.H} / ${a.n} sesi${a.n?` (${a.pct}%)`:""}</span></div>
       <div class="ln"><span>📖</span><span><b>Bacaan:</b> ${esc(bacaan)}</span></div>
-      <div class="ln"><span>📊</span><span><b>Status:</b> ${status} ${last && last.status ? `<span class="pill ${last.status}">${STATUS[last.status]}</span>` : ""}</span></div>
+      <div class="ln"><span>📊</span><span><b>Status:</b> ${last && last.status ? `<span class="pill ${last.status}">${STATUS[last.status]}</span>` : "-"}</span></div>
       <div class="ln"><span>📝</span><span><b>Catatan Guru:</b><br>${notes.length ? notes.map(esc).join("<br>") : '<span class="mute">Tiada catatan</span>'}</span></div>
     </div></div>
   ${phone ? `<a class="wa" href="https://wa.me/${phone}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${ICON.wa} Kongsi ke WhatsApp</a>` : `<p class="mute" style="text-align:center">Tambah no. telefon ibu bapa (butang Edit) untuk hantar terus ke WhatsApp.</p>`}
@@ -717,15 +718,15 @@ function parentReport(st){
 V.kelas = () => {
   topbar("Kelas");
   const tab = ui.p.tab || "kalender";
-  const tabs = `<div class="tabs"><button data-ktab="kalender" class="${tab==="kalender"?"on":""}">Kalender</button><button data-ktab="senarai" class="${tab==="senarai"?"on":""}">Senarai Kelas</button></div>`;
+  const tabs = `<div class="tabs"><button data-ktab="kalender" class="${tab==="kalender"?"on":""}">Kalendar</button><button data-ktab="senarai" class="${tab==="senarai"?"on":""}">Senarai Kelas</button></div>`;
   if(tab === "kalender") return tabs + calendarView();
   const wd = new Date().getDay();
   if(!S.classes.length) return tabs + `<div class="card empty">Belum ada kelas.</div><button class="btn" id="addk">+ Tambah kelas / kumpulan</button>`;
-  return tabs + `${S.classes.map(c => `<div class="card"><div class="row between"><div><div style="font-weight:800;font-size:16px">${esc(c.name)}</div>
+  return tabs + `${S.classes.map(c => `<div class="card"><div class="row between"><div><div style="font-weight:600;font-size:16px">${esc(c.name)}</div>
       <div class="mute">${(c.days||[]).map(d => HARI[d]).join(", ") || "Tiada hari ditetapkan"} · ${t12(c.start)} – ${t12(c.end)}</div>
       <div class="mute">${classStudents(c.id).length} murid ${(c.days||[]).includes(wd) ? '· <b style="color:var(--green)">Ada kelas hari ini</b>' : ""}</div></div>
       <button class="btn ghost sm" data-editk="${c.id}">Edit</button></div>
-      <button class="btn" data-hadir="${c.id}" style="margin-top:12px">Buka Kehadiran & Rekod</button></div>`).join("")}
+      <button class="btn ${(c.days||[]).includes(wd) ? "" : "ghost"}" data-hadir="${c.id}" style="margin-top:12px">Buka Kehadiran & Rekod</button></div>`).join("")}
     ${S.classes.length > 1 ? `<button class="btn ghost" data-hadir="all">Kehadiran semua kelas</button>` : ""}
     <button class="btn ghost" id="addk" style="margin-top:10px">+ Tambah kelas / kumpulan</button>`;
 };
@@ -781,7 +782,7 @@ function holList(m){
   return hs.length ? `<div class="hols">${hs.map(d => `<div><b>${Number(d.slice(8))} ${BULAN[Number(m.slice(5))-1]}</b><span>${esc(cutiNama(d))}<span class="mute">${cutiNota(d)}</span></span></div>`).join("")}</div>` : "";
 }
 function calendarView(){
-  if(!S.classes.length) return `<div class="card empty">Belum ada kelas. Tambah kelas di tab <b>Senarai Kelas</b> dan kalender akan terisi mengikut jadual mingguan.</div>`;
+  if(!S.classes.length) return `<div class="card empty">Belum ada kelas. Tambah kelas di tab <b>Senarai Kelas</b> dan kalendar akan terisi mengikut jadual mingguan.</div>`;
   const m = ui.p.cm || ym(), sel = ui.p.sel && ui.p.sel.startsWith(m) ? ui.p.sel : (m === ym() ? today() : m + "-01");
   const [y, mo] = m.split("-").map(Number), days = new Date(y, mo, 0).getDate();
   const lead = (new Date(y, mo-1, 1).getDay() + 6) % 7; // Isnin dulu
@@ -810,7 +811,7 @@ function calendarView(){
   </div>
   <button class="btn" id="tkOpen" style="margin-bottom:12px">✓ Tick tarikh kelas</button>
   <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><div class="tile"><div class="v">${nPlan}</div><div class="l">Kelas bulan ini</div></div><div class="tile"><div class="v" style="color:var(--green)">${nHeld}</div><div class="l">Sudah diadakan</div></div><div class="tile"><div class="v" style="color:var(--red)">${nCancel}</div><div class="l">Dibatalkan</div></div></div>
-  <div class="card"><b>${dayName(sel)}, ${fmt(sel)}</b>${cutiNama(sel) ? `<div style="color:var(--red);font-weight:600;margin-top:4px">Cuti umum: ${esc(cutiNama(sel))}${cutiNota(sel)}</div>` : ""}
+  <div class="card"><b>${dayName(sel)}, ${fmt(sel)}</b>${cutiNama(sel) ? `<div style="color:var(--red);font-weight:500;margin-top:4px">Cuti umum: ${esc(cutiNama(sel))}${cutiNota(sel)}</div>` : ""}
     ${ss.length ? ss.map((x, i) => { const st = sessStatus(x, sel);
       return `<div class="sess ${st==="cancel"?"cancel":x.type==="ganti"?"ganti":""}"><div class="row between"><div><b>${esc(xTitle(x))}</b><div class="mute">${t12(x.start)} – ${t12(x.end)}${x.st && x.cls.name ? " · " + esc(x.cls.name) : ""}${x.type==="ganti"?" · Kelas ganti/tambahan":""}</div></div><span class="pill ${st==="held"?"paid":st==="cancel"?"due":st==="ganti"?"cls":"none"}">${ST_LABEL[st]}</span></div>
         ${x.cancelled ? `<div class="mute" style="margin-top:4px">Sebab: ${esc(x.cancelled)}</div>` : x.note ? `<div class="mute" style="margin-top:4px">${esc(x.note)}</div>` : ""}
@@ -825,7 +826,7 @@ function calendarView(){
 function cancelSheet(cid, d){
   const h0 = cutiNama(d) || "Cuti umum"; let reason = h0;
   const opts = [h0,"Cuti sekolah","Guru tidak sihat","Hujan / banjir","Program surau"];
-  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:17px">Batalkan ${esc(keyTitle(cid))}</b><div class="mute" style="margin-bottom:12px">${dayName(d)}, ${fmt(d)}</div>
+  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:16px">Batalkan ${esc(keyTitle(cid))}</b><div class="mute" style="margin-bottom:12px">${dayName(d)}, ${fmt(d)}</div>
     <div class="reasons">${opts.map((o,i) => `<button data-r="${o}" class="${i===0?"on":""}">${o}</button>`).join("")}</div>
     <div class="field"><label>Sebab lain (pilihan)</label><input type="text" id="rOther" placeholder="cth: Majlis tahlil"></div>
     <button class="btn" id="rYes" style="background:var(--red);color:#fff">Batalkan kelas</button><button class="btn ghost" id="rNo" style="margin-top:10px">Tutup</button></div></div>`;
@@ -835,7 +836,7 @@ function cancelSheet(cid, d){
 }
 function gantiSheet(d){
   const c0 = S.classes[0] || {};
-  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:17px">Kelas ganti / tambahan</b><div class="mute" style="margin-bottom:12px">${dayName(d)}, ${fmt(d)}</div>
+  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:16px">Kelas ganti / tambahan</b><div class="mute" style="margin-bottom:12px">${dayName(d)}, ${fmt(d)}</div>
     <div class="field"><label>Kelas atau murid</label><select id="gCls">${S.classes.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}${S.students.length ? `<optgroup label="Seorang murid">${S.students.map(st => `<option value="m:${st.id}">${esc(sName(st))}</option>`).join("")}</optgroup>` : ""}</select></div>
     <div class="grid2"><div class="field"><label>Mula</label><input type="time" id="gS" value="${c0.start||"20:00"}"></div><div class="field"><label>Tamat</label><input type="time" id="gE" value="${c0.end||"21:00"}"></div></div>
     <div class="field"><label>Catatan (pilihan)</label><input type="text" id="gN" placeholder="cth: Ganti kelas 10 Nov"></div>
@@ -846,7 +847,7 @@ function gantiSheet(d){
 }
 function bulkSheet(){
   const d0 = ui.p.sel || today();
-  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:17px">Tandakan cuti</b><div class="mute" style="margin-bottom:12px">Semua kelas dalam tempoh ini akan dibatalkan.</div>
+  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:16px">Tandakan cuti</b><div class="mute" style="margin-bottom:12px">Semua kelas dalam tempoh ini akan dibatalkan.</div>
     <div class="grid2"><div class="field"><label>Dari</label><input type="date" id="bF" value="${d0}"></div><div class="field"><label>Hingga</label><input type="date" id="bT" value="${addDays(d0, 6)}"></div></div>
     <div class="field"><label>Sebab</label><input type="text" id="bR" value="Cuti sekolah"></div>
     <button class="btn" id="bYes" style="background:var(--red);color:#fff">Batalkan kelas dalam tempoh ini</button><button class="btn ghost" id="bNo" style="margin-top:10px">Tutup</button></div></div>`;
@@ -863,7 +864,7 @@ V.editkelas = () => {
   ui.p.days = ui.p.days || [...(f.days||[])];
   return `<form class="card" id="kform">
     <div class="field"><label>Nama kelas / kumpulan</label><input type="text" name="name" value="${esc(f.name)}" required placeholder="cth: Kelas A, Kelas Lepas Maghrib"></div>
-    <div class="field"><label>Nama pendek di kalender (pilihan)</label><input type="text" name="short" maxlength="12" value="${esc(f.short||"")}" placeholder="cth: Marinee"></div>
+    <div class="field"><label>Nama pendek di kalendar (pilihan)</label><input type="text" name="short" maxlength="12" value="${esc(f.short||"")}" placeholder="cth: Marinee"></div>
     <div class="field"><label>Hari kelas</label><div class="daypick">${[1,2,3,4,5,6,0].map(d => `<button type="button" data-day="${d}" class="${ui.p.days.includes(d)?"on":""}">${HARI[d].slice(0,3)}</button>`).join("")}</div></div>
     <div class="grid2"><div class="field"><label>Mula</label><input type="time" name="start" value="${f.start}"></div><div class="field"><label>Tamat</label><input type="time" name="end" value="${f.end}"></div></div>
     <button class="btn" type="submit">${c ? "Simpan" : "Tambah Kelas"}</button>
@@ -883,8 +884,8 @@ V.hadir = () => {
         ${a==="H" ? `<button class="reclink" data-rekod="${st.id}">${r ? `<span class="pill ${r.status||"none"}">${STATUS[r.status]||"Draf"}</span> ${posText(r)} ›` : "+ Rekod ngaji ›"}</button>` : `<div class="mute">${a==="T"?"Tidak hadir":a==="C"?"Cuti / MC":lvlPill(current(st))}</div>`}</div>
         <div class="att"><button class="H ${a==="H"?"on":""}" data-att="H" aria-label="Hadir">${ICON.check}</button><button class="T ${a==="T"?"on":""}" data-att="T" aria-label="Tidak hadir">${ICON.x}</button><button class="C ${a==="C"?"on":""}" data-att="C" aria-label="Cuti">${ICON.cal}</button></div></div>`; };
   return `<div class="card row" style="background:#fafaf6"><div style="width:46px;height:46px;border-radius:12px;background:var(--yellow-2);display:grid;place-items:center;color:var(--amber);flex:none">${ICON.cal.replace('<svg','<svg width="26" height="26"')}</div>
-      <div class="grow"><div style="font-weight:800;font-size:16px">${c ? esc(c.name) : "Semua kelas"}</div><div class="mute">${dayName(d)}, ${fmt(d)}${c ? `<br>${t12(c.start)} – ${t12(c.end)}` : ""}</div></div></div>
-    ${c && calDay(d).cancel && calDay(d).cancel[c.id] ? `<div class="sess cancel" style="margin:0 0 12px">Kelas ini <b>dibatalkan</b> pada tarikh ini (${esc(calDay(d).cancel[c.id])}). Pulihkan di Kalender jika kelas tetap diadakan.</div>` : ""}
+      <div class="grow"><div style="font-weight:600;font-size:16px">${c ? esc(c.name) : "Semua kelas"}</div><div class="mute">${dayName(d)}, ${fmt(d)}${c ? `<br>${t12(c.start)} – ${t12(c.end)}` : ""}</div></div></div>
+    ${c && calDay(d).cancel && calDay(d).cancel[c.id] ? `<div class="sess cancel" style="margin:0 0 12px">Kelas ini <b>dibatalkan</b> pada tarikh ini (${esc(calDay(d).cancel[c.id])}). Pulihkan di Kalendar jika kelas tetap diadakan.</div>` : ""}
     <div class="datebar"><button class="iconbtn" data-shift="-1">‹</button><input type="date" id="date" value="${d}"><button class="iconbtn" data-shift="1">›</button></div>
     ${S.classes.length > 1 ? `<div class="chips"><button data-cid="all" class="${cid==="all"?"on":""}">Semua</button>${S.classes.map(k => `<button data-cid="${k.id}" class="${cid===k.id?"on":""}">${esc(k.name)}</button>`).join("")}</div>` : ""}
     <div class="row between" style="margin:0 2px 6px"><span class="mute">✓ Hadir · ✕ Tidak hadir · 📅 Cuti/MC</span><button class="btn ghost sm" id="allH">Semua hadir</button></div>
@@ -898,7 +899,7 @@ V.rekod = () => {
   if(!st){ ui.screen = "utama"; ui.p = {}; return V.utama(); }
   topbar("Rekod Ngaji", () => go("hadir", {date:d, cid:ui.p.cid||"all", from:ui.p.from}));
   const tab = ui.p.tab || "hari";
-  const head = `<div class="card row"><div class="av ${st.gender}" style="width:50px;height:50px">${initials(st.name)}</div><div class="grow"><div style="font-weight:800;font-size:17px">${esc(st.name)}</div><div class="mute">${dayName(d)}, ${fmt(d)} · Terkini: ${posText({...current(st), from:current(st).page})}</div></div></div>
+  const head = `<div class="card row"><div class="av ${st.gender}" style="width:50px;height:50px">${initials(st.name)}</div><div class="grow"><div style="font-weight:600;font-size:16px">${esc(st.name)}</div><div class="mute">${dayName(d)}, ${fmt(d)} · Terkini: ${posText({...current(st), from:current(st).page})}</div></div></div>
     <div class="tabs"><button data-rtab="hari" class="${tab==="hari"?"on":""}">Rekod Hari Ini</button><button data-rtab="sejarah" class="${tab==="sejarah"?"on":""}">Sejarah</button></div>`;
   if(tab === "sejarah"){
     const all = recs(st.id).reverse();
@@ -918,9 +919,9 @@ V.rekod = () => {
       <span>–</span>
       <div class="stepper"><button type="button" data-pg="to" data-d="-1">−</button><input type="number" inputmode="numeric" id="dTo" value="${draft.to}"><button type="button" data-pg="to" data-d="1">+</button></div></div></div>
     <div class="mute" style="margin:-6px 0 14px 106px">daripada ${total} muka surat</div>
-    <div style="font-weight:600;font-size:14px;margin-bottom:8px">Status</div>
+    <div style="font-weight:500;font-size:14px;margin-bottom:8px">Status</div>
     <div class="stbtn">${Object.entries(STATUS).map(([k,l]) => `<button type="button" class="${k} ${draft.status===k?"on":""}" data-st="${k}">${l} ${k==="L"?"✓":k==="S"?"~":"↻"}</button>`).join("")}</div>
-    <div style="font-weight:600;font-size:14px;margin:14px 0 8px">Catatan Guru</div>
+    <div style="font-weight:500;font-size:14px;margin:14px 0 8px">Catatan Guru</div>
     <textarea id="dNote" placeholder="cth: Tajwid panjang 2 harakat, makhraj huruf qaf perlu diperbaiki">${esc(draft.note||"")}</textarea>
     ${sess(d).rec[st.id] ? `<button type="button" class="reclink" id="dDel" style="color:var(--red);margin-top:8px">Padam rekod hari ini</button>` : ""}
   </div>
@@ -947,56 +948,56 @@ V.laporan = () => {
     const n = H+T+C, p = x => n ? Math.round(x/n*100) : 0;
     const weeks = [[1,7],[8,14],[15,21],[22,last]].map(([a,b]) => { let h=0,t=0; S.students.forEach(st => { const s = attStats(st.id, `${m}-${String(a).padStart(2,"0")}`, `${m}-${String(b).padStart(2,"0")}`); h+=s.H; t+=s.n; }); return t ? Math.round(h/t*100) : null; });
     const perStudent = S.students.map(st => ({st, a:attStats(st.id, from, to)})).sort((x,y) => x.a.pct - y.a.pct);
-    body = `<div class="card"><div class="row" style="gap:18px;flex-wrap:wrap">${donut([[H,"#1f8a4c"],[T,"#d0453c"],[C,"#b9bdb9"]], n ? p(H)+"%" : "–", "Kehadiran Keseluruhan")}
+    body = `<div class="card"><b>Kehadiran keseluruhan</b><div class="row" style="gap:20px;margin-top:12px">${donut([[H,"#1f8a4c"],[T,"#d0453c"],[C,"#b9bdb9"]], n ? p(H)+"%" : "–")}
         <div class="legend"><div><i style="background:#1f8a4c"></i>Hadir<b>${p(H)}%</b></div><div><i style="background:#d0453c"></i>Tidak Hadir<b>${p(T)}%</b></div><div><i style="background:#b9bdb9"></i>Cuti / MC<b>${p(C)}%</b></div><div class="mute">${n} rekod kehadiran</div></div></div></div>
       <div class="card"><b>Trend Kehadiran (4 Minggu)</b>${trendChart(weeks)}</div>
-      <div class="card"><b>Kehadiran ikut murid</b><table class="t" style="margin-top:6px"><tr><th>Murid</th><th>Hadir</th><th>%</th></tr>${perStudent.map(({st,a}) => `<tr><td>${esc(st.name)}</td><td>${a.H}/${a.n}</td><td style="font-weight:700;color:${a.n && a.pct<75?"var(--red)":"var(--ink)"}">${a.n?a.pct+"%":"-"}</td></tr>`).join("")}</table><div class="mute" style="margin-top:6px">Merah = kehadiran bawah 75%</div></div>`;
+      <div class="card"><b>Kehadiran ikut murid</b><table class="t" style="margin-top:6px"><tr><th>Murid</th><th>Hadir</th><th>%</th></tr>${perStudent.map(({st,a}) => `<tr><td>${esc(st.name)}</td><td>${a.H}/${a.n}</td><td style="font-weight:600;color:${a.n && a.pct<75?"var(--red)":"var(--ink)"}">${a.n?a.pct+"%":"-"}</td></tr>`).join("")}</table><div class="mute" style="margin-top:6px">Merah = kehadiran bawah 75%</div></div>`;
   } else if(tab === "yuran"){
     const ms = [5,4,3,2,1,0].map(i => addMonth(m, -i)).filter(x => x >= S.settings.fee.startMonth);
     const data = ms.map(x => ({m:x, ...monthSummary(x)}));
     const owing = S.students.map(st => ({st, ar:arrears(st)})).filter(x => x.ar.length).sort((a,b) => b.ar.length - a.ar.length);
     const totalOwe = owing.reduce((a, x) => a + x.ar.length * feeOf(x.st), 0);
     const ms0 = monthSummary(m);
-    body = `<div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><div class="tile"><div class="v" style="color:var(--green);font-size:18px">${rm(ms0.got)}</div><div class="l">Kutipan ${BULAN[mm-1]}</div></div><div class="tile"><div class="v" style="font-size:18px">${ms0.pct}%</div><div class="l">Kadar bayaran</div></div><div class="tile"><div class="v" style="color:var(--red);font-size:18px">${rm(totalOwe)}</div><div class="l">Jumlah tertunggak</div></div></div>
+    body = `<div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><div class="tile"><div class="v" style="color:var(--green);font-size:20px">${rm(ms0.got)}</div><div class="l">Kutipan ${BULAN[mm-1]}</div></div><div class="tile"><div class="v" style="font-size:20px">${ms0.pct}%</div><div class="l">Kadar bayaran</div></div><div class="tile"><div class="v" style="color:var(--red);font-size:20px">${rm(totalOwe)}</div><div class="l">Jumlah tertunggak</div></div></div>
       <div class="card"><b>Kutipan vs sasaran</b>${feeBars(data)}</div>
-      <div class="card"><b>Senarai tertunggak</b>${owing.length ? `<table class="t" style="margin-top:6px"><tr><th>Murid</th><th>Bulan</th><th>Jumlah</th></tr>${owing.map(x => `<tr data-profil="${x.st.id}" style="cursor:pointer"><td>${esc(x.st.name)}</td><td>${x.ar.length}</td><td style="font-weight:700;color:var(--red)">${rm(x.ar.length * feeOf(x.st))}</td></tr>`).join("")}</table>` : `<div class="mute" style="padding:8px 0">Tiada tunggakan. Alhamdulillah.</div>`}</div>
+      <div class="card"><b>Senarai tertunggak</b>${owing.length ? `<table class="t" style="margin-top:6px"><tr><th>Murid</th><th>Bulan</th><th>Jumlah</th></tr>${owing.map(x => `<tr data-profil="${x.st.id}" style="cursor:pointer"><td>${esc(x.st.name)}</td><td>${x.ar.length}</td><td style="font-weight:600;color:var(--red)">${rm(x.ar.length * feeOf(x.st))}</td></tr>`).join("")}</table>` : `<div class="mute" style="padding:8px 0">Tiada tunggakan. Alhamdulillah.</div>`}</div>
       <button class="btn" data-goyuran="1">Buka Yuran Bulanan</button>`;
   } else {
     const rows = S.students.map(st => { const rr = recs(st.id).filter(r => r.date >= from && r.date <= to);
       const lulus = rr.filter(r => r.status==="L").reduce((a,r) => a + Math.max(1, r.to - r.from + 1), 0);
       const ulang = rr.filter(r => r.status==="U").length; return {st, lulus, ulang, n:rr.length, c:current(st)}; }).sort((a,b) => b.lulus - a.lulus);
-    body = `<div class="card"><b>Kemajuan ${BULAN_P[mm-1]}</b><table class="t" style="margin-top:6px"><tr><th>Murid</th><th>M/S lulus</th><th>Ulang</th><th>Kedudukan</th></tr>${rows.map(r => `<tr data-profil="${r.st.id}" style="cursor:pointer"><td>${esc(r.st.name)}</td><td style="font-weight:700;color:var(--green)">${r.lulus}</td><td style="color:${r.ulang>2?"var(--red)":"inherit"}">${r.ulang}</td><td>${r.c.level==="iqra"?"Iqra' "+r.c.book:"Quran"} m/s ${r.c.page}</td></tr>`).join("")}</table>
+    body = `<div class="card"><b>Kemajuan ${BULAN_P[mm-1]}</b><table class="t" style="margin-top:6px"><tr><th>Murid</th><th>M/S lulus</th><th>Ulang</th><th>Kedudukan</th></tr>${rows.map(r => `<tr data-profil="${r.st.id}" style="cursor:pointer"><td>${esc(r.st.name)}</td><td style="font-weight:600;color:var(--green)">${r.lulus}</td><td style="color:${r.ulang>2?"var(--red)":"inherit"}">${r.ulang}</td><td>${r.c.level==="iqra"?"Iqra' "+r.c.book:"Quran"} m/s ${r.c.page}</td></tr>`).join("")}</table>
       <div class="mute" style="margin-top:6px">Ulang lebih 2 kali sebulan ditanda merah. Tekan nama untuk profil murid.</div></div>`;
   }
   return `<div class="tabs"><button data-ltab="hadir" class="${tab==="hadir"?"on":""}">Kehadiran</button><button data-ltab="maju" class="${tab==="maju"?"on":""}">Kemajuan</button><button data-ltab="yuran" class="${tab==="yuran"?"on":""}">Yuran</button></div>
     <select id="month" style="margin-bottom:12px">${months.map(x => { const [a,b] = x.split("-").map(Number); return `<option value="${x}" ${x===m?"selected":""}>${BULAN_P[b-1]} ${a}</option>`; }).join("")}</select>${body}`;
 };
-function donut(parts, big, small){
+function donut(parts, big){
   const tot = parts.reduce((a,p) => a + p[0], 0), r = 52, C = 2*Math.PI*r; let off = 0;
   const segs = tot ? parts.filter(p => p[0]).map(([v,col]) => { const len = v/tot*C; const s = `<circle r="${r}" cx="70" cy="70" fill="none" stroke="${col}" stroke-width="18" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`; off += len; return s; }).join("") : `<circle r="${r}" cx="70" cy="70" fill="none" stroke="#e6e3da" stroke-width="18"/>`;
-  return `<svg viewBox="0 0 140 140" width="150" height="150">${segs}<text x="70" y="70" text-anchor="middle" font-size="26" font-weight="800" fill="#1c2420">${big}</text><text x="70" y="88" text-anchor="middle" font-size="9.5" fill="#6c736e">${small}</text></svg>`;
+  return `<svg viewBox="0 0 140 140" width="132" height="132" style="flex:none">${segs}<text x="70" y="79" text-anchor="middle" font-size="26" font-weight="600" fill="#1c2420">${big}</text></svg>`;
 }
 function trendChart(w){
-  const W = 640, H = 200, pl = 44, pr = 16, pt = 12, pb = 28, X = i => pl + i*(W-pl-pr)/3, Y = v => pt + (1 - v/100)*(H-pt-pb);
-  const pts = w.map((v,i) => v==null ? null : [X(i), Y(v)]).filter(Boolean);
+  const W = 340, H = 170, pl = 40, pr = 28, pt = 22, pb = 26, X = i => pl + 14 + i*(W-pl-14-pr)/3, Y = v => pt + (1 - v/100)*(H-pt-pb);
+  const pts = w.map((v,i) => v==null ? null : [X(i), Y(v), v]).filter(Boolean);
   const path = pts.map((p,i) => `${i?"L":"M"}${p[0]},${p[1]}`).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:8px">
-    ${[0,20,40,60,80,100].map(v => `<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/><text x="${pl-8}" y="${Y(v)+4}" font-size="12" text-anchor="end" fill="#888">${v}%</text>`).join("")}
-    ${pts.length > 1 ? `<path d="${path}L${pts[pts.length-1][0]},${H-pb}L${pts[0][0]},${H-pb}Z" fill="#1f8a4c" opacity=".12"/><path d="${path}" fill="none" stroke="#1f8a4c" stroke-width="3"/>` : ""}
-    ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#1f8a4c"/>`).join("")}
-    ${w.map((v,i) => `<text x="${X(i)}" y="${H-6}" font-size="13" text-anchor="middle" fill="#888">M${i+1}${v==null?"":` · ${v}%`}</text>`).join("")}
+  return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:480px;height:auto;margin-top:8px">
+    ${[0,50,100].map(v => `<line x1="${pl}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e7e3d8"/><text x="${pl-8}" y="${Y(v)+4}" font-size="11.5" text-anchor="end" fill="#6c736e">${v}%</text>`).join("")}
+    ${pts.length > 1 ? `<path d="${path}" fill="none" stroke="#1f8a4c" stroke-width="2.5" stroke-linejoin="round"/>` : ""}
+    ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#1f8a4c"/><text x="${p[0]}" y="${p[2] > 70 ? p[1]+20 : p[1]-10}" font-size="12" font-weight="600" text-anchor="middle" fill="#1c2420">${p[2]}%</text>`).join("")}
+    ${w.map((v,i) => `<text x="${X(i)}" y="${H-6}" font-size="11.5" text-anchor="middle" fill="#6c736e">Minggu ${i+1}</text>`).join("")}
   </svg>${pts.length ? "" : `<div class="mute">Belum ada kehadiran direkod bulan ini.</div>`}`;
 }
 
 function feeBars(d){
   if(!d.length) return `<div class="mute">Tiada data.</div>`;
-  const W = 640, H = 210, pl = 50, pb = 30, pt = 14, max = Math.max(1, ...d.map(x => Math.max(x.due, x.got)));
+  const W = 340, H = 170, pl = 44, pb = 26, pt = 10, max = Math.max(1, ...d.map(x => Math.max(x.due, x.got)));
   const bw = (W - pl - 10) / d.length, Y = v => pt + (1 - v/max) * (H - pt - pb);
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:8px">
-    ${[0, .5, 1].map(f => `<line x1="${pl}" x2="${W-10}" y1="${Y(max*f)}" y2="${Y(max*f)}" stroke="#eee"/><text x="${pl-6}" y="${Y(max*f)+4}" font-size="12" text-anchor="end" fill="#888">${Math.round(max*f)}</text>`).join("")}
-    ${d.map((x,i) => { const cx = pl + i*bw + bw/2, w = Math.min(46, bw*.6);
-      return `<rect x="${cx-w/2}" y="${Y(x.due)}" width="${w}" height="${H-pb-Y(x.due)}" rx="5" fill="#e9e5d9"/><rect x="${cx-w/2}" y="${Y(x.got)}" width="${w}" height="${H-pb-Y(x.got)}" rx="5" fill="#1f8a4c"/><text x="${cx}" y="${H-10}" font-size="12.5" text-anchor="middle" fill="#888">${BULAN[Number(x.m.slice(5))-1]}</text>`; }).join("")}
-  </svg><div class="row" style="gap:14px;font-size:12.5px;color:var(--mute)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1f8a4c"></i> Dikutip</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#e9e5d9"></i> Sasaran (RM)</span></div>`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:480px;height:auto;margin-top:8px">
+    ${[0, .5, 1].map(f => `<line x1="${pl}" x2="${W-10}" y1="${Y(max*f)}" y2="${Y(max*f)}" stroke="#eee"/><text x="${pl-6}" y="${Y(max*f)+4}" font-size="11.5" text-anchor="end" fill="#6c736e">${Math.round(max*f)}</text>`).join("")}
+    ${d.map((x,i) => { const cx = pl + i*bw + bw/2, w = Math.min(34, bw*.6);
+      return `<rect x="${cx-w/2}" y="${Y(x.due)}" width="${w}" height="${H-pb-Y(x.due)}" rx="5" fill="#e9e5d9"/><rect x="${cx-w/2}" y="${Y(x.got)}" width="${w}" height="${H-pb-Y(x.got)}" rx="5" fill="#1f8a4c"/><text x="${cx}" y="${H-10}" font-size="11.5" text-anchor="middle" fill="#6c736e">${BULAN[Number(x.m.slice(5))-1]}</text>`; }).join("")}
+  </svg><div class="row" style="gap:14px;font-size:12px;color:var(--mute)"><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1f8a4c"></i> Dikutip</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#e9e5d9"></i> Sasaran (RM)</span></div>`;
 }
 
 V.yuran = () => {
@@ -1005,14 +1006,14 @@ V.yuran = () => {
   const late = m < ym() || (m === ym() && new Date().getDate() > Number(S.settings.fee.dueDay));
   const list = S.students.filter(st => activeIn(st, m)).filter(st => yf === "all" || (yf === "paid" ? !!payment(st, m) : owes(st, m)));
   return `<div class="feehead"><div class="mnav"><button data-mshift="-1">‹</button><b style="font-size:16px">${monthLabel(m)}</b><button data-mshift="1">›</button></div>
-      <div style="font-size:13px;opacity:.8">Kutipan</div><div class="big">${rm(fs.got)} <span style="font-size:15px;font-weight:500;opacity:.75">/ ${rm(fs.due)}</span></div>
+      <div style="font-size:14px;opacity:.8">Kutipan</div><div class="big">${rm(fs.got)} <span style="font-size:16px;font-weight:500;opacity:.75">/ ${rm(fs.due)}</span></div>
       <div class="row" style="margin-top:8px"><div class="progress"><i style="width:${fs.pct}%"></i></div><b>${fs.pct}%</b></div>
-      <div style="font-size:13px;margin-top:8px;opacity:.85">${fs.paid} dibayar · ${fs.unpaid} belum${fs.free ? ` · ${fs.free} percuma` : ""} · Tarikh akhir: ${S.settings.fee.dueDay} haribulan</div></div>
+      <div style="font-size:14px;margin-top:8px;opacity:.85">${fs.paid} dibayar · ${fs.unpaid} belum${fs.free ? ` · ${fs.free} percuma` : ""} · Tarikh akhir: ${S.settings.fee.dueDay} haribulan</div></div>
     <div class="chips">${[["all","Semua"],["unpaid","Belum bayar"],["paid","Sudah bayar"]].map(([k,l]) => `<button data-yf="${k}" class="${yf===k?"on":""}">${l}</button>`).join("")}</div>
     <div class="card" style="padding:4px 14px">${list.length ? list.map(st => { const p = payment(st, m), f = feeOf(st), ar = arrears(st).length;
       const pill = p ? `<span class="pill paid">✓ ${fmt(p.date)}</span>` : f <= 0 ? `<span class="pill free">Percuma</span>` : `<span class="pill ${late ? "due" : "none"}">${late ? "Lewat" : "Belum"}</span>`;
       return `<div class="li" data-pay="${st.id}" style="cursor:pointer"><div class="av ${st.gender}">${initials(st.name)}</div><div class="grow"><div class="nm">${esc(st.name)}</div>
-        <div class="mute">${p ? `${rm(p.amt)} · ${esc(p.method)}` : f > 0 ? rm(f) : "Dikecualikan"}${ar > 1 ? ` · <span style="color:var(--red);font-weight:600">${ar} bulan tertunggak</span>` : ""}</div></div>${pill}</div>`; }).join("") : `<div class="empty">${m < S.settings.fee.startMonth ? "Rekod yuran bermula " + monthLabel(S.settings.fee.startMonth) + "." : "Tiada murid dalam senarai ini."}</div>`}</div>
+        <div class="mute">${p ? `${rm(p.amt)} · ${esc(p.method)}` : f > 0 ? rm(f) : "Dikecualikan"}${ar > 1 ? ` · <span style="color:var(--red);font-weight:500">${ar} bulan tertunggak</span>` : ""}</div></div>${pill}</div>`; }).join("") : `<div class="empty">${m < S.settings.fee.startMonth ? "Rekod yuran bermula " + monthLabel(S.settings.fee.startMonth) + "." : "Tiada murid dalam senarai ini."}</div>`}</div>
     <p class="mute" style="text-align:center">Tekan nama murid untuk rekod bayaran, hantar resit atau peringatan.</p>`;
 };
 
@@ -1020,7 +1021,7 @@ function paySheet(id, m){
   const st = student(id), p = payment(st, m), f = feeOf(st), ph = waNum(st.phone);
   const close = () => $("modal").innerHTML = "";
   if(p){
-    $("modal").innerHTML = `<div class="sheet"><div class="box"><div class="row between"><b style="font-size:17px">${esc(st.name)}</b><span class="pill paid">Dibayar</span></div>
+    $("modal").innerHTML = `<div class="sheet"><div class="box"><div class="row between"><b style="font-size:16px">${esc(st.name)}</b><span class="pill paid">Dibayar</span></div>
       <div class="mute" style="margin-bottom:10px">${monthLabel(m)}</div>
       <div class="report" style="white-space:pre-wrap;background:#f7f5ef;border-radius:12px;padding:12px;font-size:14px">${esc(receiptText(st, m))}</div>
       ${ph ? `<a class="wa" href="https://wa.me/${ph}?text=${encodeURIComponent(receiptText(st, m))}" target="_blank" rel="noopener">${ICON.wa} Hantar resit WhatsApp</a>` : `<p class="mute">Tiada no. telefon ibu bapa untuk WhatsApp.</p>`}
@@ -1035,7 +1036,7 @@ function paySheet(id, m){
   }
   let method = METHODS[0];
   const ar = arrears(st);
-  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:17px">${esc(st.name)}</b><div class="mute" style="margin-bottom:12px">Rekod bayaran ${monthLabel(m)}${ar.length > 1 ? ` · <span style="color:var(--red)">${ar.length} bulan tertunggak</span>` : ""}</div>
+  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:16px">${esc(st.name)}</b><div class="mute" style="margin-bottom:12px">Rekod bayaran ${monthLabel(m)}${ar.length > 1 ? ` · <span style="color:var(--red)">${ar.length} bulan tertunggak</span>` : ""}</div>
     <div class="grid2"><div class="field"><label>Jumlah (RM)</label><input type="number" id="pAmt" min="0" step="0.5" value="${f}"></div><div class="field"><label>Tarikh bayar</label><input type="date" id="pDate" value="${today()}"></div></div>
     <div class="field"><label>Kaedah</label><div class="methods">${METHODS.map((x,i) => `<button type="button" data-m="${x}" class="${i===0?"on":""}">${x}</button>`).join("")}</div></div>
     <div class="field"><label>Catatan (pilihan)</label><input type="text" id="pNote" placeholder="cth: bayar 2 bulan sekali"></div>
@@ -1217,7 +1218,7 @@ function bind(){
     try { const d = JSON.parse(await f.text()); confirmBox("Pulihkan data dari fail?", `Data semasa akan diganti dengan ${d.students ? d.students.length : 0} murid dari fail ${f.name}.`, () => { try { restoreData(d); } catch(err){ toast("Fail sandaran tidak sah"); } }, "Ya, pulihkan"); }
     catch(err){ toast("Fail sandaran tidak sah"); } e.target.value = ""; };
   if($("installBtn")) $("installBtn").onclick = async () => { installEvt.prompt(); await installEvt.userChoice; installEvt = null; render(); };
-  if($("wipeAll")) $("wipeAll").onclick = () => confirmBox("Padam semua data?", "Semua kelas, murid, rekod, yuran dan kalender akan dipadam dari peranti ini. Tindakan ini tidak boleh dibatalkan.", () => {
+  if($("wipeAll")) $("wipeAll").onclick = () => confirmBox("Padam semua data?", "Semua kelas, murid, rekod, yuran dan kalendar akan dipadam dari peranti ini. Tindakan ini tidak boleh dibatalkan.", () => {
     S = JSON.parse(document.getElementById("state").textContent); S.settings.fee.startMonth = ym(); migrate(); ensureFee(); save(true); go("utama"); toast("Semua data dipadam"); });
   if($("bkRestore")) $("bkRestore").onclick = () => {
     $("modal").innerHTML = `<div class="sheet"><div class="box"><b>Pulihkan data</b><p class="mute">Tampal teks sandaran di bawah. Data semasa akan diganti.</p><textarea id="rsTxt" style="min-height:120px"></textarea><div class="grid2" style="margin-top:10px"><button class="btn ghost" id="rsNo">Batal</button><button class="btn" id="rsYes">Pulihkan</button></div></div></div>`;
@@ -1252,7 +1253,7 @@ function jamSheet(lbl, val, done){
   box.querySelector(".sheet").onclick = e => { if(e.target === e.currentTarget) close(); }; mark();
 }
 function confirmBox(title, msg, yes, label = "Ya, padam"){
-  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:17px">${esc(title)}</b><p class="mute">${esc(msg)}</p><div class="grid2"><button class="btn ghost" id="cNo">Batal</button><button class="btn" id="cYes" style="background:var(--red);color:#fff">${label}</button></div></div></div>`;
+  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:16px">${esc(title)}</b><p class="mute">${esc(msg)}</p><div class="grid2"><button class="btn ghost" id="cNo">Batal</button><button class="btn" id="cYes" style="background:var(--red);color:#fff">${label}</button></div></div></div>`;
   $("cNo").onclick = () => $("modal").innerHTML = "";
   $("cYes").onclick = () => { $("modal").innerHTML = ""; yes(); };
 }
@@ -1275,7 +1276,7 @@ async function checkUpdate(manual){
   catch(e){ if(manual) toast("Tidak dapat semak. Pastikan ada internet"); }
 }
 function showUpdate(v){
-  $("upd").innerHTML = `<div class="upd"><div class="in"><b>Versi baru tersedia (${esc(v)})</b><div style="font-size:13.5px;opacity:.85;margin-top:2px">Data murid tidak akan hilang.</div><div class="bt"><button class="btn" id="updNow">Kemas kini sekarang</button><button class="btn later" id="updLater">Nanti</button></div></div></div>`;
+  $("upd").innerHTML = `<div class="upd"><div class="in"><b>Versi baru tersedia (${esc(v)})</b><div style="font-size:14px;opacity:.85;margin-top:2px">Data murid tidak akan hilang.</div><div class="bt"><button class="btn" id="updNow">Kemas kini sekarang</button><button class="btn later" id="updLater">Nanti</button></div></div></div>`;
   $("updLater").onclick = () => { updSnooze = Date.now() + 4*36e5; $("upd").innerHTML = ""; };
   $("updNow").onclick = async () => { if(updBusy) return; updBusy = true; const b = $("updNow"); b.textContent = "Mengemas kini…"; b.disabled = true; save(true);
     if(!storageOK){ updBusy = false; showUpdate(v); return; }
