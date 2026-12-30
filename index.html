@@ -208,7 +208,31 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 .slot{display:flex;align-items:center;gap:8px;margin-top:8px}.slot b{width:58px;flex:none;font-size:14px}.slot input[type=time]{flex:1;padding:10px 6px;text-align:center}.slot input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0}.slot input{position:relative}
 .jpic{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
 .lb.more{background:transparent!important;color:var(--mute);text-align:center}.cal .c.sel .lb.more{color:#fff;box-shadow:none}
-@media (max-width:400px){.tile .v{font-size:19px}.qa button{font-size:11.5px}.frow>label{width:82px}}
+/* gerakan */
+button,.wa,.li[data-profil],.li[data-pay],.li[data-rekod]{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .2s;touch-action:manipulation}
+button:active:not(:disabled){transform:scale(.93);transition-duration:.1s}
+.btn:not(.sm):active:not(:disabled),.classcard:active,.feecard:active,.wa:active,.bento button:active{transform:scale(.98)}
+.li[data-profil]:active,.li[data-pay]:active,.li[data-rekod]:active{background:var(--yellow-2);transition-duration:.05s}
+.pop{animation:pop .34s cubic-bezier(.34,1.56,.64,1)}@keyframes pop{from{transform:scale(.55)}}
+#app.masuk{animation:pudar .2s ease-out}@keyframes pudar{from{opacity:0}}
+.sheet{animation:pudar .18s ease-out}.sheet .box{animation:naik .34s cubic-bezier(.22,1.1,.36,1)}@keyframes naik{from{transform:translateY(60px)}}
+.upd .in{animation:naik .34s cubic-bezier(.22,1.1,.36,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* skrin utama */
+.card.row>.grow{flex:1;min-width:0}
+.bento{display:grid;grid-template-columns:1.1fr 1fr;gap:8px;margin-top:6px}
+.bento>*{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-align:left}
+.bento .besar{grid-row:span 2;background:#1a7741;border-color:#1a7741;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+.bento .besar .v{font-size:60px;font-weight:800;line-height:1;letter-spacing:-.02em;margin:10px 0 6px}
+.bento .besar .l{font-size:15px;font-weight:700}.bento .besar .s{font-size:13px}
+.bento .besar .progress{flex:none;height:8px;background:rgba(255,255,255,.28);margin-top:8px}.bento .besar .progress i{background:var(--yellow)}
+.bento .v2{font-size:26px;font-weight:800;line-height:1.15}.bento .l2{font-size:12.5px;color:var(--mute);line-height:1.25}
+.bento .dua{padding:0;border:0;background:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.bento .dua>*{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 10px;text-align:left}
+.feecard .amt{font-size:22px;font-weight:800;line-height:1.25}
+/* corak pada kad salam */
+.hello{position:relative;isolation:isolate;overflow:hidden}
+.hello::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:#7a5c00;opacity:.15;-webkit-mask:var(--corak) 0 0/64px;mask:var(--corak) 0 0/64px;--corak:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M40 11.7 48.3 20H60V31.7L68.3 40 60 48.3V60H48.3L40 68.3 31.7 60H20V48.3L11.7 40 20 31.7V20H31.7ZM40 0V11.7M40 68.3V80M0 40H11.7M68.3 40H80M0 0 20 20M80 0 60 20M0 80 20 60M80 80 60 60'/%3E%3C/svg%3E")}
+@media (max-width:400px){.bento .besar .v{font-size:52px}.tile .v{font-size:19px}.qa button{font-size:11.5px}.frow>label{width:82px}}
 </style>
 </head>
 <body>
@@ -223,7 +247,7 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.5.0";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -288,7 +312,8 @@ migrate(); ensureFee();
 const ui = (() => { try { return JSON.parse(localStorage.getItem("nur_ui") || "{}"); } catch(e){ return {}; } })();
 ui.screen = ui.screen || "utama"; ui.p = ui.p || {};
 function saveUI(){ try { localStorage.setItem("nur_ui", JSON.stringify(ui)); } catch(e){} }
-function go(screen, p = {}){ ui.screen = screen; ui.p = p; if(screen !== "rekod") draft = null; saveUI(); render(); window.scrollTo(0,0); }
+function go(screen, p = {}){ ui.screen = screen; ui.p = p; if(screen !== "rekod") draft = null; saveUI(); render(); window.scrollTo(0,0); const a = $("app"); a.classList.remove("masuk"); void a.offsetWidth; a.classList.add("masuk"); }
+function pop(sel){ const el = $("app").querySelector(sel); if(el) el.classList.add("pop"); }
 
 /* ---------- domain ---------- */
 const student = id => S.students.find(s => s.id === id);
@@ -495,6 +520,7 @@ V.utama = () => {
   const d = today(), s = sess(d), att = Object.values(s.att);
   const H = att.filter(x => x === "H").length, T = att.filter(x => x === "T").length;
   const tc = todaysClasses(), tcCancel = sessionsOn(d).filter(x => x.cancelled);
+  const nDue = S.students.filter(st => studentSessions(st, d).some(x => !x.cancelled)).length;
   const belum = S.students.filter(st => s.att[st.id] === "H" && !s.rec[st.id]);
   return `
   <div class="hello"><div class="av ${"L"}" style="width:54px;height:54px;background:#fff;color:var(--yellow-ink);font-size:18px">${initials(S.settings.teacher)}</div>
@@ -505,15 +531,14 @@ V.utama = () => {
   ${tc.length ? tc.map(c => `<button class="classcard" data-hadir="${c.id}"><span class="ic">${ICON.play}</span><span style="flex:1"><b>${esc(c.st ? sName(c.st) : c.name)}${c.ganti ? " · Kelas ganti" : ""}</b><span style="font-size:13px">${t12(c.start)} – ${t12(c.end)} · ${c.st ? esc(c.name) : c.n + " murid"}</span></span><span style="font-size:20px">›</span></button>`).join("")
     : `<button class="classcard" data-hadir="all" style="background:var(--yellow-2)"><span class="ic">${ICON.play}</span><span style="flex:1"><b>Tiada kelas dijadualkan hari ini</b><span style="font-size:13px">Tekan untuk buka kehadiran juga</span></span><span style="font-size:20px">›</span></button>`}
   ${tcCancel.map(x => `<div class="sess cancel" style="margin:0 0 8px"><b>${esc(xTitle(x))}</b> dibatalkan hari ini<div class="mute">Sebab: ${esc(x.cancelled)}</div></div>`).join("")}
-  <div class="tiles" style="margin-top:6px">
-    <div class="tile"><div class="v" style="color:var(--blue)">${S.students.length}</div><div class="l">Jumlah Murid</div></div>
-    <div class="tile"><div class="v" style="color:var(--green)">${H}</div><div class="l">Hadir Hari Ini</div></div>
-    <div class="tile"><div class="v" style="color:var(--red)">${T}</div><div class="l">Tidak Hadir</div></div>
-    <div class="tile"><div class="v" style="color:#7b53c1">${S.classes.length}</div><div class="l">Kelas Aktif</div></div>
+  <div class="bento">
+    <button class="besar" data-hadir="${tc.length === 1 ? tc[0].id : "all"}"><span class="l">Hadir hari ini</span><span><span class="v" style="display:block">${H}</span><span class="s">${nDue ? `daripada ${nDue} murid` : "Tiada kelas hari ini"}</span>${nDue ? `<span class="progress" style="display:block"><i style="width:${Math.min(100, Math.round(H/nDue*100))}%"></i></span>` : ""}</span></button>
+    <button data-nav2="murid"><div class="v2">${S.students.length}</div><div class="l2">Jumlah murid</div></button>
+    <div class="dua"><div><div class="v2" style="color:${T ? "var(--red)" : "inherit"}">${T}</div><div class="l2">Tidak hadir</div></div><button data-nav2="kelas"><div class="v2">${S.classes.length}</div><div class="l2">Kelas</div></button></div>
   </div>
   ${(() => { const fs = monthSummary(ym()), late = new Date().getDate() > Number(S.settings.fee.dueDay);
     return `<button class="feecard" id="feeCard"><div style="width:44px;height:44px;border-radius:12px;background:var(--yellow-2);display:grid;place-items:center;font-size:22px;flex:none">💰</div>
-    <div style="flex:1"><b>Yuran ${monthLabel(ym())}</b><div class="mute">${rm(fs.got)} / ${rm(fs.due)} · ${fs.paid} dibayar · <span style="color:${fs.unpaid && late ? "var(--red)" : "inherit"}">${fs.unpaid} belum</span></div>
+    <div style="flex:1"><div class="mute" style="font-weight:600">Yuran ${monthLabel(ym())}</div><div class="amt">${rm(fs.got)} <span class="mute" style="font-weight:500">/ ${rm(fs.due)}</span></div><div class="mute">${fs.paid} dibayar · <span style="color:${fs.unpaid && late ? "var(--red)" : "inherit"}">${fs.unpaid} belum</span></div>
     <div class="progress" style="height:8px;margin-top:6px"><i style="width:${fs.pct}%"></i></div></div><span class="chev">›</span></button>`; })()}
   <div class="h2">Tindakan Pantas</div>
   <div class="qa">
@@ -717,7 +742,7 @@ function toggleTick(d, k){
       c.extra.push({id:uid("x"), ...(st ? {studentId:st.id} : {classId:k}), start:ui.p.tS, end:ui.p.tE, note:"", tick:true});
     }
   }
-  cleanCal(d); markDirty(); render();
+  cleanCal(d); markDirty(); render(); pop(`[data-tick="${d}"] .tkm`);
 }
 function tickView(m, k){
   const [y, mo] = m.split("-").map(Number), days = new Date(y, mo, 0).getDate(), lead = (new Date(y, mo-1, 1).getDay() + 6) % 7;
@@ -1129,7 +1154,7 @@ function bind(){
   on(".li[data-id] [data-att]", el => { const id = el.closest("[data-id]").dataset.id, s = sessW(ui.p.date || today()), k = el.dataset.att;
     if(s.att[id] === k) delete s.att[id]; else s.att[id] = k;
     if(s.att[id] !== "H" && s.rec[id]) delete s.rec[id];
-    markDirty(); render(); });
+    markDirty(); render(); if(s.att[id]) pop(`.li[data-id="${id}"] [data-att="${k}"]`); });
   if($("saveAtt")) $("saveAtt").onclick = () => save();
 
   /* rekod */
