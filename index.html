@@ -208,6 +208,11 @@ table.t td{padding:9px 4px;border-bottom:1px solid var(--line)}
 .slot{display:flex;align-items:center;gap:8px;margin-top:8px}.slot b{width:58px;flex:none;font-size:14px}.slot input[type=time]{flex:1;padding:10px 6px;text-align:center}.slot input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;opacity:0}.slot input{position:relative}
 .jpic{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
 .lb.more{background:transparent!important;color:var(--mute);text-align:center}.cal .c.sel .lb.more{color:#fff;box-shadow:none}
+/* pemilih masa 12 jam */
+.jamb{flex:1;width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 6px;font-weight:600;text-align:center;white-space:nowrap}
+.jamsheet{z-index:12}.jamsheet .now{font-size:38px;font-weight:800;text-align:center;line-height:1.1;margin:2px 0 12px}
+.jamsheet .g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 14px}.jamsheet .g.dua{grid-template-columns:1fr 1fr}
+.jamsheet .g button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-size:16px;padding:0}.jamsheet .g button.on{background:var(--yellow);border-color:var(--yellow);font-weight:800}
 /* gerakan */
 button,.wa,.li[data-profil],.li[data-pay],.li[data-rekod]{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .2s;touch-action:manipulation}
 button:active:not(:disabled){transform:scale(.93);transition-duration:.1s}
@@ -243,11 +248,12 @@ button:active:not(:disabled){transform:scale(.93);transition-duration:.1s}
 <div class="toast" id="toast"></div>
 <div id="upd" role="status"></div>
 <div id="modal"></div>
+<div id="jam"></div>
 
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.5.0";
+const APP_VERSION = "1.5.1";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -572,6 +578,7 @@ function drawSlots(){
   $("slots").innerHTML = slotEd.length ? slotEd.map((x,i) => `<div class="slot"><b>${HARI[x.day]}</b><input type="time" data-ss="${i}" value="${x.start}" aria-label="${HARI[x.day]} mula" required><span>–</span><input type="time" data-se="${i}" value="${x.end}" aria-label="${HARI[x.day]} tamat" required></div>`).join("") : `<div class="mute" style="margin-top:6px">Tiada hari dipilih: ikut jadual kelas.</div>`;
   $("slots").querySelectorAll("[data-ss]").forEach(el => el.onchange = () => { const x = slotEd[el.dataset.ss]; if(!el.value) return; const len = Math.max(15, minOf(x.end) - minOf(x.start)); x.start = el.value; x.end = addMin(el.value, len); $("slots").querySelector(`[data-se="${el.dataset.ss}"]`).value = x.end; });
   $("slots").querySelectorAll("[data-se]").forEach(el => el.onchange = () => { if(el.value) slotEd[el.dataset.se].end = el.value; });
+  jam12();
 }
 V.jadual = () => {
   const st = student(ui.p.id); if(!st){ ui.screen = "murid"; ui.p = {}; return V.murid(); }
@@ -833,6 +840,7 @@ function gantiSheet(d){
     <div class="grid2"><div class="field"><label>Mula</label><input type="time" id="gS" value="${c0.start||"20:00"}"></div><div class="field"><label>Tamat</label><input type="time" id="gE" value="${c0.end||"21:00"}"></div></div>
     <div class="field"><label>Catatan (pilihan)</label><input type="text" id="gN" placeholder="cth: Ganti kelas 10 Nov"></div>
     <button class="btn" id="gYes">Tambah</button><button class="btn ghost" id="gNo" style="margin-top:10px">Tutup</button></div></div>`;
+  jam12();
   $("gNo").onclick = () => $("modal").innerHTML = "";
   $("gYes").onclick = () => { calDayW(d).extra.push({id:uid("x"), ...($("gCls").value.startsWith("m:") ? {studentId:$("gCls").value.slice(2)} : {classId:$("gCls").value}), start:$("gS").value, end:$("gE").value, note:$("gN").value.trim()}); markDirty(); $("modal").innerHTML = ""; render(); toast("Kelas ganti ditambah"); };
 }
@@ -1072,7 +1080,7 @@ V.tetapan = () => {
 function render(){
   const v = V[ui.screen] ? ui.screen : "utama";
   $("app").innerHTML = V[v]();
-  bnav(); bind();
+  bnav(); bind(); jam12();
 }
 function bind(){
   const app = $("app"), on = (sel, fn) => app.querySelectorAll(sel).forEach(el => el.onclick = e => fn(el, e));
@@ -1218,6 +1226,31 @@ function bind(){
   };
 }
 
+/* kotak masa peranti (boleh jadi 24 jam) diganti dengan butang AM/PM; input asal kekal tersembunyi dan menyimpan HH:MM */
+function jam12(){
+  document.querySelectorAll('input[type="time"]').forEach(inp => {
+    const b = document.createElement("button"), lbl = inp.getAttribute("aria-label") || (inp.closest(".field") && inp.closest(".field").querySelector("label") || {}).textContent || "Masa";
+    const V = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value"), sync = () => { const t = t12(V.get.call(inp)) || "Pilih masa"; b.textContent = t; b.setAttribute("aria-label", `${lbl}: ${t}`); };
+    inp.type = "hidden"; b.type = "button"; b.className = "jamb";
+    Object.defineProperty(inp, "value", {configurable:true, get(){ return V.get.call(inp); }, set(v){ V.set.call(inp, v); sync(); }});
+    b.onclick = () => jamSheet(lbl, inp.value || "20:00", v => { inp.value = v; inp.dispatchEvent(new Event("change")); });
+    inp.after(b); sync();
+  });
+}
+function jamSheet(lbl, val, done){
+  let [h, m] = val.split(":").map(Number), pm = h >= 12; h = h % 12 || 12;
+  const two = n => String(n).padStart(2,"0"), out = () => `${two(h % 12 + (pm ? 12 : 0))}:${two(m)}`, mins = [0,5,10,15,20,25,30,35,40,45,50,55]; if(!mins.includes(m)) mins.push(m);
+  $("jam").innerHTML = `<div class="sheet jamsheet"><div class="box" role="dialog" aria-label="${esc(lbl)}"><b>${esc(lbl)}</b><div class="now"></div>
+    <div class="g dua"><button data-ap="0">AM</button><button data-ap="1">PM</button></div>
+    <div class="mute">Jam</div><div class="g">${[1,2,3,4,5,6,7,8,9,10,11,12].map(x => `<button data-h="${x}">${x}</button>`).join("")}</div>
+    <div class="mute">Minit</div><div class="g">${mins.map(x => `<button data-m="${x}">${two(x)}</button>`).join("")}</div>
+    <div class="grid2"><button class="btn ghost" id="jamNo">Batal</button><button class="btn" id="jamOk">Pilih</button></div></div></div>`;
+  const box = $("jam"), all = q => box.querySelectorAll(q), mark = () => { box.querySelector(".now").textContent = t12(out());
+    [["[data-ap]", x => !!Number(x.dataset.ap) === pm], ["[data-h]", x => Number(x.dataset.h) === h], ["[data-m]", x => Number(x.dataset.m) === m]].forEach(([q, f]) => all(q).forEach(x => { x.classList.toggle("on", f(x)); x.setAttribute("aria-pressed", f(x)); })); };
+  all("[data-ap]").forEach(x => x.onclick = () => { pm = x.dataset.ap === "1"; mark(); }); all("[data-h]").forEach(x => x.onclick = () => { h = Number(x.dataset.h); mark(); }); all("[data-m]").forEach(x => x.onclick = () => { m = Number(x.dataset.m); mark(); });
+  const close = () => box.innerHTML = ""; $("jamNo").onclick = close; $("jamOk").onclick = () => { close(); done(out()); };
+  box.querySelector(".sheet").onclick = e => { if(e.target === e.currentTarget) close(); }; mark();
+}
 function confirmBox(title, msg, yes, label = "Ya, padam"){
   $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:17px">${esc(title)}</b><p class="mute">${esc(msg)}</p><div class="grid2"><button class="btn ghost" id="cNo">Batal</button><button class="btn" id="cYes" style="background:var(--red);color:#fff">${label}</button></div></div></div>`;
   $("cNo").onclick = () => $("modal").innerHTML = "";
