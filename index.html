@@ -147,7 +147,9 @@ textarea{resize:vertical;min-height:70px}
 .bnav .in{max-width:760px;margin:0 auto;display:flex;padding:6px 6px}
 .bnav button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:500;color:var(--mute);padding:6px 2px;border-radius:12px}
 .bnav button svg{width:22px;height:22px}
-.bnav button.on{background:#e4ebe5;color:var(--dark)}
+.bnav button.on{color:var(--dark)}
+.bnav .in{position:relative}.bnav button{position:relative;transition:color .2s,transform .16s cubic-bezier(.22,1,.36,1)}
+.bnav .luncur{position:absolute;left:6px;top:6px;bottom:6px;width:calc((100% - 12px)/5);border-radius:12px;background:#e4ebe5;pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1)}
 .savebar{display:none!important;position:fixed;left:0;right:0;bottom:64px;padding:0 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;transform:translateY(200%);transition:transform .2s;z-index:5;pointer-events:none}
 .savebar.show{transform:none}
 .savebar .in{max-width:736px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--dark);color:#fff;border-radius:14px;padding:10px 10px 10px 14px;pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.2)}
@@ -255,7 +257,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.6.0";
+const APP_VERSION = "1.6.1";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -515,8 +517,13 @@ function topbar(title, back){
 }
 function bnav(){
   const cur = NAV_OF[ui.screen];
-  $("bnav").innerHTML = NAV.map(([k,l,ic]) => `<button data-nav="${k}" class="${cur===k?"on":""}">${ic}<span>${l}</span></button>`).join("");
-  $("bnav").querySelectorAll("[data-nav]").forEach(b => b.onclick = () => { if(draft && !confirmLeave()) return; go(b.dataset.nav); });
+  /* menu dibina sekali sahaja supaya kotak pilihan boleh meluncur, bukan dilukis semula */
+  if(!$("bnav").firstChild){
+    $("bnav").innerHTML = `<span class="luncur" aria-hidden="true"></span>` + NAV.map(([k,l,ic]) => `<button data-nav="${k}">${ic}<span>${l}</span></button>`).join("");
+    $("bnav").querySelectorAll("[data-nav]").forEach(b => b.onclick = () => { if(draft && !confirmLeave()) return; go(b.dataset.nav); });
+  }
+  $("bnav").querySelectorAll("[data-nav]").forEach(b => { const on = b.dataset.nav === cur; b.classList.toggle("on", on); if(on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  $("bnav").querySelector(".luncur").style.transform = `translateX(${Math.max(0, NAV.findIndex(n => n[0] === cur)) * 100}%)`;
 }
 function confirmLeave(){ draft = null; return true; }
 
