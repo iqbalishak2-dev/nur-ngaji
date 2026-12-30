@@ -1,6 +1,6 @@
 // NUR Ngaji Manager — service worker
 // Naikkan VERSION setiap kali index.html dikemas kini supaya telefon ambil versi baru.
-const VERSION = "nur-ngaji-v1.8.2";
+const VERSION = "nur-ngaji-v1.8.3";
 const SHELL = [
   "./",
   "./index.html",

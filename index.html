@@ -87,7 +87,7 @@ b{font-weight:600}
 .btn.danger{background:transparent;border:1.5px solid var(--red);color:var(--red)}
 .btn.sm{width:auto;padding:8px 12px;font-size:14px;border-radius:10px}
 .tabs{display:flex;gap:6px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:#ebe8df;border-radius:10px;padding:8px 4px;font-weight:500;font-size:14px;color:var(--mute)}
+.tabs button{flex:1;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--dark);border-radius:10px;padding:8px 4px;font-weight:500;font-size:14px;color:var(--ink)}
 .tabs button.on{background:var(--dark);color:#fff}
 .frow{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .frow>label{width:96px;flex:none;font-weight:500;font-size:14px}
@@ -262,7 +262,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.8.2";
+const APP_VERSION = "1.8.3";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
