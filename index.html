@@ -200,6 +200,10 @@ table.t td{padding:8px 4px;border-bottom:1px solid var(--line)}
 .hols{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}.hols div{display:flex;gap:10px;padding:3px 0}.hols b{width:52px;flex:none;color:var(--red)}
 .cal .c.tk{background:var(--yellow);color:var(--ink)}.cal .c.tk.hol{color:#9b1c14}.cal .c.tkc{background:var(--yellow-2);color:var(--yellow-ink)}.cal .c.tkx{background:var(--red-2);color:var(--red)}
 .cal .tm{font-size:10px;font-weight:600;line-height:1.2}.cal .tkm{display:grid;place-items:center;width:16px;height:16px;border:1.5px solid #c9ccc8;border-radius:5px;background:#fff;font-size:12px;font-weight:600;line-height:1;color:transparent}.cal .c.tk .tkm{border-color:var(--ink);background:var(--ink);color:#fff}
+.cal .c{position:relative}.cal .nt{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#7b53c1}.st-note{background:#7b53c1}
+.lb.st-off{background:var(--red-2);color:var(--red)}
+.catat{background:#efe7fb;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hols span{min-width:0;overflow-wrap:anywhere}.hols .nb b{color:#7b53c1}
 .calleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
 .calleg span{display:flex;align-items:center;gap:4px}
 .calleg i{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -257,7 +261,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <script id="state" type="application/json">{"v":2,"settings":{"teacher":"Nurfatihah","iqraPages":[32,32,32,32,32,32],"fee":{"amount":50,"dueDay":7,"startMonth":"2026-11","payInfo":""}},"classes":[],"students":[],"sessions":{},"savedAt":0,"fees":{},"calendar":{}}</script>
 
 <script>
-const APP_VERSION = "1.6.1";
+const APP_VERSION = "1.7.0";
 const DATA_KEY = "nur_data";
 let S = JSON.parse(document.getElementById("state").textContent);
 S.settings.fee.startMonth = new Date().toISOString().slice(0,7);
@@ -384,7 +388,7 @@ function classStudents(cid){ return cid && cid !== "all" ? S.students.filter(s =
 function shortName(c){ return (c.short && c.short.trim()) || String(c.name).replace(/^kelas\s+/i, "") || c.name; }
 function calDay(d){ return S.calendar[d] || {cancel:{}, extra:[]}; }
 function calDayW(d){ if(!S.calendar[d]) S.calendar[d] = {cancel:{}, extra:[]}; const c = S.calendar[d]; c.cancel = c.cancel || {}; c.extra = c.extra || []; return c; }
-function cleanCal(d){ const c = S.calendar[d]; if(c && !Object.keys(c.cancel||{}).length && !(c.extra||[]).length) delete S.calendar[d]; }
+function cleanCal(d){ const c = S.calendar[d]; if(c && !Object.keys(c.cancel||{}).length && !(c.extra||[]).length && !c.off && !c.note) delete S.calendar[d]; }
 /* all class sessions on a date: regular (by weekday) + ganti/tambahan */
 /* cuti umum Malaysia + Selangor. 2027: Jadual HKA 2027, BKPP JPM. j = cuti ganti jangkaan, t = tertakluk perubahan */
 const CUTI = {
@@ -414,10 +418,10 @@ const NOCLS = {id:"", name:""};
 const keyTitle = k => { if(k.startsWith("m:")){ const st = student(k.slice(2)); return st ? sName(st) : ""; } return (klass(k)||NOCLS).name; };
 function sessionsOn(d){
   const wd = new Date(d + "T00:00").getDay(), cd = calDay(d), can = cd.cancel || {}, out = [];
-  S.classes.forEach(c => { if((c.days||[]).includes(wd) && (followers(c.id, d).length || !classStudents(c.id).length)) out.push({key:c.id, cls:c, start:c.start, end:c.end, type:"biasa", cancelled:can[c.id] || null}); });
-  S.students.forEach(st => { if(notYet(st, d)) return; const k = "m:" + st.id; if(can[k] === "-") return; slotsOn(st, d).forEach(sl => { if(sl.day === wd) out.push({key:k, cls:klass(st.classId)||NOCLS, st, start:sl.start, end:sl.end, type:"biasa", cancelled:can[k] || null}); }); });
+  S.classes.forEach(c => { if((c.days||[]).includes(wd) && (followers(c.id, d).length || !classStudents(c.id).length)) out.push({key:c.id, cls:c, start:c.start, end:c.end, type:"biasa", cancelled:can[c.id] || cd.off || null}); });
+  S.students.forEach(st => { if(notYet(st, d)) return; const k = "m:" + st.id; if(can[k] === "-") return; slotsOn(st, d).forEach(sl => { if(sl.day === wd) out.push({key:k, cls:klass(st.classId)||NOCLS, st, start:sl.start, end:sl.end, type:"biasa", cancelled:can[k] || cd.off || null}); }); });
   (cd.extra||[]).forEach(x => { const st = x.studentId ? student(x.studentId) : null; if(x.studentId && !st) return;
-    const c = st ? klass(st.classId)||NOCLS : klass(x.classId); if(c) out.push({key:x.tick ? "x:" + x.id : "", cls:c, st, start:x.start, end:x.end, type:x.tick ? "tick" : "ganti", note:x.note, xid:x.id, cancelled:x.tick ? can["x:" + x.id] || null : null}); });
+    const c = st ? klass(st.classId)||NOCLS : klass(x.classId); if(c) out.push({key:x.tick ? "x:" + x.id : "", cls:c, st, start:x.start, end:x.end, type:x.tick ? "tick" : "ganti", note:x.note, xid:x.id, cancelled:x.tick ? can["x:" + x.id] || cd.off || null : null}); });
   const dup = x => x.type === "tick" && out.some(y => y.type === "biasa" && y.start === x.start && (x.st ? (y.st ? y.st.id === x.st.id : y.cls.id === x.st.classId && !y.cancelled && !slotsOn(x.st, d).length && !can["m:" + x.st.id]) : !y.st && y.cls.id === x.cls.id));
   return out.filter(x => !dup(x)).sort((a,b) => (a.start||"").localeCompare(b.start||""));
 }
@@ -744,6 +748,7 @@ const tickMine = (x, k) => k.startsWith("m:") ? !!x.st && x.st.id === k.slice(2)
 function tickTime(k){ const st = k.startsWith("m:") ? student(k.slice(2)) : null, own = st ? slotsNow(st)[0] : null, c = own || (st ? klass(st.classId) : klass(k)) || {}; return [c.start || "20:00", c.end || "21:00"]; }
 function toggleTick(d, k){
   const st = k.startsWith("m:") ? student(k.slice(2)) : null, get = () => st ? studentSessions(st, d) : sessionsOn(d).filter(x => tickMine(x, k));
+  if(calDay(d).off){ toast("Hari ini ditandakan cuti. Ubah di Kelas, Kalendar"); return; }
   const mine = get(), on = mine.filter(x => !x.cancelled);
   if(on.length){
     if(st ? sess(d).att[st.id] : on.some(x => held(x, d))){ toast("Kehadiran sudah direkod, tarikh ini tidak boleh dibuang"); return; }
@@ -784,10 +789,14 @@ function jadualCard(st){
     <button class="btn ghost" id="kongsiJ" style="margin-top:10px">Lihat gambar dan teks WhatsApp</button></div>`;
 }
 function holList(m){
-  const hs = Object.keys(CUTI).filter(d => d.startsWith(m)).sort();
-  if(Number(m.slice(0,4)) > CUTI_TAHUN) return `<div class="hols mute">Cuti umum ${m.slice(0,4)} belum dimasukkan dalam app.</div>`;
-  return hs.length ? `<div class="hols">${hs.map(d => `<div><b>${Number(d.slice(8))} ${BULAN[Number(m.slice(5))-1]}</b><span>${esc(cutiNama(d))}<span class="mute">${cutiNota(d)}</span></span></div>`).join("")}</div>` : "";
+  const mine = Object.keys(S.calendar).filter(d => d.startsWith(m) && (S.calendar[d].off || S.calendar[d].note)), ds = [...new Set(Object.keys(CUTI).filter(d => d.startsWith(m)).concat(mine))].sort();
+  const far = Number(m.slice(0,4)) > CUTI_TAHUN ? `<div class="mute">Cuti umum ${m.slice(0,4)} belum dimasukkan dalam app.</div>` : "";
+  const row = (d, t, k = "") => `<div class="${k}"><b>${Number(d.slice(8))} ${BULAN[Number(m.slice(5))-1]}</b><span>${t}</span></div>`;
+  const rows = ds.map(d => { const c = calDay(d); return (cutiNama(d) ? row(d, `${esc(cutiNama(d))}<span class="mute">${cutiNota(d)}</span>`) : "") + (c.off ? row(d, `Tiada kelas: ${esc(c.off)}`) : "") + (c.note ? row(d, esc(c.note), "nb") : ""); }).join("");
+  return rows || far ? `<div class="hols">${rows}${far}</div>` : "";
 }
+/* tarikh yang sedang dipaparkan di bawah kalendar */
+const calSel = () => { const m = ui.p.cm || ym(); return ui.p.sel && ui.p.sel.startsWith(m) ? ui.p.sel : (m === ym() ? today() : m + "-01"); };
 function calendarView(){
   if(!S.classes.length) return `<div class="card empty">Belum ada kelas. Tambah kelas di tab <b>Senarai Kelas</b> dan kalendar akan terisi mengikut jadual mingguan.</div>`;
   const m = ui.p.cm || ym(), sel = ui.p.sel && ui.p.sel.startsWith(m) ? ui.p.sel : (m === ym() ? today() : m + "-01");
@@ -808,22 +817,23 @@ function calendarView(){
   for(let dd = 1; dd <= days; dd++){
     const d = `${m}-${String(dd).padStart(2,"0")}`, ss = sessionsOn(d);
     ss.forEach(x => { const st = sessStatus(x, d); if(st==="cancel") nCancel++; else { nPlan++; if(x.type==="ganti") nGanti++; if(st==="held") nHeld++; } });
-    cells += `<button class="c ${d===today()?"today":""} ${d===sel?"sel":""} ${cutiNama(d)?"hol":""}" data-sel="${d}">${dd}<span class="lbls">${cutiNama(d) ? `<span class="lb st-hol" title="${esc(cutiNama(d))}">Cuti</span>` : ""}${ss.slice(0, ss.length > 3 ? 2 : 3).map(x => `<span class="lb st-${sessStatus(x,d)}" title="${esc(xTitle(x))}">${esc(xShort(x))}</span>`).join("")}${ss.length > 3 ? `<span class="lb more">+${ss.length-2}</span>` : ""}</span></button>`;
+    const vis = calDay(d).off ? ss.filter(x => !x.cancelled) : ss;
+    cells += `<button class="c ${d===today()?"today":""} ${d===sel?"sel":""} ${cutiNama(d)?"hol":""}" data-sel="${d}">${dd}<span class="lbls">${cutiNama(d) ? `<span class="lb st-hol" title="${esc(cutiNama(d))}">Cuti</span>` : ""}${calDay(d).off ? `<span class="lb st-off" title="${esc(calDay(d).off)}">${esc(calDay(d).off)}</span>` : ""}${vis.slice(0, vis.length > 3 ? 2 : 3).map(x => `<span class="lb st-${sessStatus(x,d)}" title="${esc(xTitle(x))}">${esc(xShort(x))}</span>`).join("")}${vis.length > 3 ? `<span class="lb more">+${vis.length-2}</span>` : ""}</span>${calDay(d).note ? `<span class="nt" title="Ada catatan"></span>` : ""}</button>`;
   }
   const ss = sessionsOn(sel);
   return `<div class="card">
     <div class="row between" style="margin-bottom:10px"><button class="iconbtn" data-cshift="-1">‹</button><b style="font-size:16px">${monthLabel(m)}</b><button class="iconbtn" data-cshift="1">›</button></div>
     <div class="cal">${["Isn","Sel","Rab","Kha","Jum","Sab","Aha"].map(x => `<div class="wd">${x}</div>`).join("")}${cells}</div>
-    <div class="calleg"><span><i class="st-held"></i>Diadakan</span><span><i class="st-plan"></i>Dijadualkan</span><span><i class="st-ganti"></i>Kelas ganti</span><span><i class="st-cancel"></i>Dibatalkan</span><span><i class="st-miss"></i>Tiada rekod</span><span><i class="st-hol"></i>Cuti umum</span></div>${holList(m)}
+    <div class="calleg"><span><i class="st-held"></i>Diadakan</span><span><i class="st-plan"></i>Dijadualkan</span><span><i class="st-ganti"></i>Kelas ganti</span><span><i class="st-cancel"></i>Dibatalkan</span><span><i class="st-miss"></i>Tiada rekod</span><span><i class="st-hol"></i>Cuti umum</span><span><i class="st-note"></i>Ada catatan</span></div>${holList(m)}
   </div>
   <button class="btn" id="tkOpen" style="margin-bottom:12px">✓ Tick tarikh kelas</button>
   <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><div class="tile"><div class="v">${nPlan}</div><div class="l">Kelas bulan ini</div></div><div class="tile"><div class="v" style="color:var(--green)">${nHeld}</div><div class="l">Sudah diadakan</div></div><div class="tile"><div class="v" style="color:var(--red)">${nCancel}</div><div class="l">Dibatalkan</div></div></div>
-  <div class="card"><b>${dayName(sel)}, ${fmt(sel)}</b>${cutiNama(sel) ? `<div style="color:var(--red);font-weight:500;margin-top:4px">Cuti umum: ${esc(cutiNama(sel))}${cutiNota(sel)}</div>` : ""}
+  <div class="card"><div class="row between"><b>${dayName(sel)}, ${fmt(sel)}</b><button class="btn ghost sm" id="dayInfo">${calDay(sel).off || calDay(sel).note ? "Edit maklumat" : "+ Maklumat"}</button></div>${cutiNama(sel) ? `<div style="color:var(--red);font-weight:500;margin-top:4px">Cuti umum: ${esc(cutiNama(sel))}${cutiNota(sel)}</div>` : ""}${calDay(sel).off ? `<div class="sess cancel"><b>Tiada kelas pada hari ini</b><div class="mute">Sebab: ${esc(calDay(sel).off)}</div></div>` : ""}${calDay(sel).note ? `<div class="catat">${esc(calDay(sel).note)}</div>` : ""}
     ${ss.length ? ss.map((x, i) => { const st = sessStatus(x, sel);
       return `<div class="sess ${st==="cancel"?"cancel":x.type==="ganti"?"ganti":""}"><div class="row between"><div><b>${esc(xTitle(x))}</b><div class="mute">${t12(x.start)} – ${t12(x.end)}${x.st && x.cls.name ? " · " + esc(x.cls.name) : ""}${x.type==="ganti"?" · Kelas ganti/tambahan":""}</div></div><span class="pill ${st==="held"?"paid":st==="cancel"?"due":st==="ganti"?"cls":"none"}">${ST_LABEL[st]}</span></div>
         ${x.cancelled ? `<div class="mute" style="margin-top:4px">Sebab: ${esc(x.cancelled)}</div>` : x.note ? `<div class="mute" style="margin-top:4px">${esc(x.note)}</div>` : ""}
         <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">
-          ${x.cancelled ? `<button class="btn ghost sm" data-restore="${x.key}">Pulihkan kelas</button>` : `<button class="btn sm" data-hadir2="${x.cls.id}">Kehadiran & Rekod ›</button>${x.type==="biasa" ? `<button class="btn ghost sm" data-cancel="${x.key}">Batalkan</button>` : `<button class="btn ghost sm" data-delx="${x.xid}">Padam</button>`}`}
+          ${x.cancelled ? (calDay(sel).cancel||{})[x.key] ? `<button class="btn ghost sm" data-editr="${x.key}">Edit sebab</button><button class="btn ghost sm" data-restore="${x.key}">Pulihkan kelas</button>` : "" : `<button class="btn sm" data-hadir2="${x.cls.id}">Kehadiran & Rekod ›</button>${x.type==="biasa" ? `<button class="btn ghost sm" data-cancel="${x.key}">Batalkan</button>` : `<button class="btn ghost sm" data-delx="${x.xid}">Padam</button>`}`}
         </div></div>`; }).join("") : `<div class="mute" style="padding:8px 0">Tiada kelas pada hari ini.</div>`}
     <button class="btn ghost" id="addGanti" style="margin-top:12px">+ Tambah kelas ganti / tambahan</button>
   </div>
@@ -831,15 +841,32 @@ function calendarView(){
 }
 
 function cancelSheet(cid, d){
-  const h0 = cutiNama(d) || "Cuti umum"; let reason = h0;
+  const h0 = cutiNama(d) || "Cuti umum", cur = (calDay(d).cancel||{})[cid]; let reason = cur || h0;
   const opts = [h0,"Cuti sekolah","Guru tidak sihat","Hujan / banjir","Program surau"];
-  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:16px">Batalkan ${esc(keyTitle(cid))}</b><div class="mute" style="margin-bottom:12px">${dayName(d)}, ${fmt(d)}</div>
-    <div class="reasons">${opts.map((o,i) => `<button data-r="${o}" class="${i===0?"on":""}">${o}</button>`).join("")}</div>
-    <div class="field"><label>Sebab lain (pilihan)</label><input type="text" id="rOther" placeholder="cth: Majlis tahlil"></div>
-    <button class="btn" id="rYes" style="background:var(--red);color:#fff">Batalkan kelas</button><button class="btn ghost" id="rNo" style="margin-top:10px">Tutup</button></div></div>`;
-  $("modal").querySelectorAll("[data-r]").forEach(b => b.onclick = () => { reason = b.dataset.r; $("modal").querySelectorAll("[data-r]").forEach(x => x.classList.toggle("on", x === b)); });
+  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:16px">${cur ? "Edit sebab: " : "Batalkan "}${esc(cur ? xTitle(sessionsOn(d).find(x => x.key === cid) || {cls:NOCLS}) : keyTitle(cid))}</b><div class="mute" style="margin-bottom:12px">${dayName(d)}, ${fmt(d)}</div>
+    <div class="reasons">${opts.map(o => `<button data-r="${esc(o)}" class="${o===reason?"on":""}">${esc(o)}</button>`).join("")}</div>
+    <div class="field"><label>Sebab lain (pilihan)</label><input type="text" id="rOther" maxlength="80" value="${cur && !opts.includes(cur) ? esc(cur) : ""}" placeholder="cth: Majlis tahlil"></div>
+    <button class="btn" id="rYes" style="background:var(--red);color:#fff">${cur ? "Simpan sebab" : "Batalkan kelas"}</button><button class="btn ghost" id="rNo" style="margin-top:10px">Tutup</button></div></div>`;
+  $("modal").querySelectorAll("[data-r]").forEach(b => b.onclick = () => { reason = b.dataset.r; $("rOther").value = ""; $("modal").querySelectorAll("[data-r]").forEach(x => x.classList.toggle("on", x === b)); });
   $("rNo").onclick = () => $("modal").innerHTML = "";
-  $("rYes").onclick = () => { calDayW(d).cancel[cid] = $("rOther").value.trim() || reason; markDirty(); $("modal").innerHTML = ""; render(); toast("Kelas dibatalkan"); };
+  $("rYes").onclick = () => { calDayW(d).cancel[cid] = $("rOther").value.trim() || reason; markDirty(); $("modal").innerHTML = ""; render(); toast(cur ? "Sebab dikemas kini" : "Kelas dibatalkan"); };
+}
+/* maklumat satu hari: cuti sehari dengan sebab, dan catatan cikgu */
+function daySheet(d){
+  const c0 = calDay(d), opts = [...new Set([cutiNama(d) || "Cuti umum","Cuti sekolah","Guru tidak sihat","Hal keluarga","Hujan / banjir","Program surau"])]; let off = !!c0.off, reason = c0.off || opts[0];
+  $("modal").innerHTML = `<div class="sheet"><div class="box"><b style="font-size:16px">Maklumat hari</b><div class="mute" style="margin-bottom:12px">${dayName(d)}, ${fmt(d)}${cutiNama(d) ? " · " + esc(cutiNama(d)) : ""}</div>
+    <div class="row" style="gap:8px;margin-bottom:12px"><button class="radio" data-off="0"><i></i>Seperti biasa</button><button class="radio" data-off="1"><i></i>Tiada kelas</button></div>
+    <div id="iWhy"><div class="mute" style="margin-bottom:6px">Sebab (ibu bapa boleh nampak)</div><div class="reasons">${opts.map(o => `<button data-r="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <div class="field"><label>Atau tulis sebab sendiri</label><input type="text" id="iR" maxlength="80" value="${off && !opts.includes(reason) ? esc(reason) : ""}" placeholder="cth: Kenduri di rumah cikgu"></div></div>
+    <div class="field"><label>Catatan (cikgu sahaja)</label><textarea id="iN" maxlength="500" placeholder="cth: Bawa buku Iqra' baru untuk Hana">${esc(c0.note||"")}</textarea></div>
+    <button class="btn" id="iOk">Simpan</button><button class="btn ghost" id="iNo" style="margin-top:10px">Tutup</button></div></div>`;
+  const box = $("modal"), mark = () => { box.querySelectorAll("[data-off]").forEach(b => { const on = (b.dataset.off === "1") === off; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); $("iWhy").style.display = off ? "" : "none"; const own = $("iR").value.trim(); box.querySelectorAll("[data-r]").forEach(b => b.classList.toggle("on", !own && b.dataset.r === reason)); };
+  box.querySelectorAll("[data-off]").forEach(b => b.onclick = () => { off = b.dataset.off === "1"; mark(); }); box.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { reason = b.dataset.r; $("iR").value = ""; mark(); }); $("iR").oninput = mark; mark();
+  $("iNo").onclick = () => box.innerHTML = "";
+  $("iOk").onclick = () => {
+    if(off && !c0.off && Object.keys(sess(d).att).length){ toast("Kehadiran sudah direkod, hari ini tidak boleh dijadikan cuti"); return; }
+    const c = calDayW(d), why = $("iR").value.trim() || (opts.includes(reason) ? reason : opts[0]), note = $("iN").value.trim();
+    if(off) c.off = why; else delete c.off; if(note) c.note = note; else delete c.note; cleanCal(d); markDirty(); box.innerHTML = ""; render(); toast("Maklumat disimpan"); };
 }
 function gantiSheet(d){
   const c0 = S.classes[0] || {};
@@ -892,7 +919,7 @@ V.hadir = () => {
         <div class="att"><button class="H ${a==="H"?"on":""}" data-att="H" aria-label="Hadir">${ICON.check}</button><button class="T ${a==="T"?"on":""}" data-att="T" aria-label="Tidak hadir">${ICON.x}</button><button class="C ${a==="C"?"on":""}" data-att="C" aria-label="Cuti">${ICON.cal}</button></div></div>`; };
   return `<div class="card row" style="background:#fafaf6"><div style="width:46px;height:46px;border-radius:12px;background:var(--yellow-2);display:grid;place-items:center;color:var(--amber);flex:none">${ICON.cal.replace('<svg','<svg width="26" height="26"')}</div>
       <div class="grow"><div style="font-weight:600;font-size:16px">${c ? esc(c.name) : "Semua kelas"}</div><div class="mute">${dayName(d)}, ${fmt(d)}${c ? `<br>${t12(c.start)} – ${t12(c.end)}` : ""}</div></div></div>
-    ${c && calDay(d).cancel && calDay(d).cancel[c.id] ? `<div class="sess cancel" style="margin:0 0 12px">Kelas ini <b>dibatalkan</b> pada tarikh ini (${esc(calDay(d).cancel[c.id])}). Pulihkan di Kalendar jika kelas tetap diadakan.</div>` : ""}
+    ${calDay(d).off ? `<div class="sess cancel" style="margin:0 0 12px">Hari ini ditandakan <b>tiada kelas</b> (${esc(calDay(d).off)}). Ubah di Kalendar jika kelas tetap diadakan.</div>` : c && calDay(d).cancel && calDay(d).cancel[c.id] ? `<div class="sess cancel" style="margin:0 0 12px">Kelas ini <b>dibatalkan</b> pada tarikh ini (${esc(calDay(d).cancel[c.id])}). Pulihkan di Kalendar jika kelas tetap diadakan.</div>` : ""}
     <div class="datebar"><button class="iconbtn" data-shift="-1">‹</button><input type="date" id="date" value="${d}"><button class="iconbtn" data-shift="1">›</button></div>
     ${S.classes.length > 1 ? `<div class="chips"><button data-cid="all" class="${cid==="all"?"on":""}">Semua</button>${S.classes.map(k => `<button data-cid="${k.id}" class="${cid===k.id?"on":""}">${esc(k.name)}</button>`).join("")}</div>` : ""}
     <div class="row between" style="margin:0 2px 6px"><span class="mute">✓ Hadir · ✕ Tidak hadir · 📅 Cuti/MC</span><button class="btn ghost sm" id="allH">Semua hadir</button></div>
@@ -1145,11 +1172,13 @@ function bind(){
   if($("tkDone")) $("tkDone").onclick = () => { ui.p.tick = null; saveUI(); render(); window.scrollTo(0,0); toast("Jadual disimpan"); };
   on("[data-tick]", el => toggleTick(el.dataset.tick, ui.screen === "profil" ? "m:" + ui.p.id : ui.p.tick));
   on("[data-sel]", el => { ui.p.sel = el.dataset.sel; saveUI(); render(); });
-  on("[data-hadir2]", el => go("hadir", {cid:el.dataset.hadir2, date:ui.p.sel || today(), from:"kelas"}));
-  on("[data-cancel]", el => cancelSheet(el.dataset.cancel, ui.p.sel || today()));
-  on("[data-restore]", el => { const d = ui.p.sel || today(); delete calDayW(d).cancel[el.dataset.restore]; cleanCal(d); markDirty(); render(); toast("Kelas dipulihkan"); });
-  on("[data-delx]", el => { const d = ui.p.sel || today(), c = calDayW(d); c.extra = c.extra.filter(x => x.id !== el.dataset.delx); delete c.cancel["x:"+el.dataset.delx]; cleanCal(d); markDirty(); render(); toast("Kelas dipadam"); });
-  if($("addGanti")) $("addGanti").onclick = () => gantiSheet(ui.p.sel || today());
+  on("[data-hadir2]", el => go("hadir", {cid:el.dataset.hadir2, date:calSel(), from:"kelas"}));
+  on("[data-cancel]", el => cancelSheet(el.dataset.cancel, calSel()));
+  on("[data-restore]", el => { const d = calSel(); delete calDayW(d).cancel[el.dataset.restore]; cleanCal(d); markDirty(); render(); toast("Kelas dipulihkan"); });
+  on("[data-delx]", el => { const d = calSel(), c = calDayW(d); c.extra = c.extra.filter(x => x.id !== el.dataset.delx); delete c.cancel["x:"+el.dataset.delx]; cleanCal(d); markDirty(); render(); toast("Kelas dipadam"); });
+  on("[data-editr]", el => cancelSheet(el.dataset.editr, calSel()));
+  if($("dayInfo")) $("dayInfo").onclick = () => daySheet(calSel());
+  if($("addGanti")) $("addGanti").onclick = () => gantiSheet(calSel());
   if($("bulkCancel")) $("bulkCancel").onclick = bulkSheet;
   if($("addk")) $("addk").onclick = () => go("editkelas");
   on("[data-day]", el => { const d = Number(el.dataset.day); const i = ui.p.days.indexOf(d); i<0 ? ui.p.days.push(d) : ui.p.days.splice(i,1); el.classList.toggle("on"); saveUI(); });
